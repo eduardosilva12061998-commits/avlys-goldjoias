@@ -1,0 +1,19 @@
+name: Nova função
+description: Algo novo no site
+title: "feat: "
+labels: ["nova função"]
+body:
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: Objetivo (como isso ajuda a vender)
+    validations:
+      required: true
+  - type: textarea
+    id: escopo
+    attributes:
+      label: Escopo
+  - type: textarea
+    id: aceite
+    attributes:
+      label: Critérios de aceite

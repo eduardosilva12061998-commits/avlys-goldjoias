@@ -1,0 +1,20 @@
+name: Correção
+description: Algo não funciona como deveria
+title: "fix: "
+labels: ["correção"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: O que está errado
+      description: O que acontece e o que deveria acontecer
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como reproduzir
+  - type: textarea
+    id: aceite
+    attributes:
+      label: Critérios de aceite

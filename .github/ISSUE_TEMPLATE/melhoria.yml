@@ -1,0 +1,21 @@
+name: Melhoria
+description: Melhorar algo que já existe
+title: "perf/refactor: "
+labels: ["melhoria"]
+body:
+  - type: textarea
+    id: atual
+    attributes:
+      label: Como está hoje
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: O que melhorar
+    validations:
+      required: true
+  - type: textarea
+    id: aceite
+    attributes:
+      label: Critérios de aceite
