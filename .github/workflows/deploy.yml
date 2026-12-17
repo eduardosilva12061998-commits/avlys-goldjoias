@@ -1,7 +1,8 @@
 name: Deploy (Hostinger)
 
 # Só o que entra na main por PR vai para o ar.
-# O site compilado é publicado no branch "deploy"; a Hostinger puxa esse branch
+# O site compilado é publicado no branch "deploy" (sempre por cima do commit anterior,
+# sem reescrever o histórico, para o git pull da Hostinger funcionar); a Hostinger puxa esse branch
 # automaticamente (hPanel > Websites > Gerenciar > Avançado > Git, auto-deploy no branch deploy).
 on:
   push:
@@ -45,5 +46,6 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
           publish_branch: deploy
-          force_orphan: true
+          force_orphan: false
+          keep_files: false
           commit_message: "deploy: ${{ github.event.head_commit.message }}"
