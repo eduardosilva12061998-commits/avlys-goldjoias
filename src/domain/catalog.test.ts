@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { categories, categoryLabel, countByCategory, featuredProducts, filterProducts, findProduct, normalize } from "./catalog";
+import {
+  CARD_RATIO,
+  categories,
+  categoryLabel,
+  countByCategory,
+  featuredProducts,
+  filterProducts,
+  findProduct,
+  imageFit,
+  normalize,
+} from "./catalog";
 import { products } from "./products";
 import type { Product } from "./types";
 
@@ -13,6 +23,7 @@ const make = (over: Partial<Product>): Product => ({
   imageSmall: "",
   placeholder: "",
   instagram: "",
+  ratio: 0.8,
   ...over,
 });
 
@@ -63,5 +74,26 @@ describe("catálogo", () => {
       expect(p.instagram).toMatch(/^https:\/\/www\.instagram\.com\/p\//);
     }
     expect(featuredProducts().length).toBeGreaterThan(0);
+  });
+
+  it("encaixa a foto sem esconder a peça: preenche perto de 4:5, mostra inteira no resto", () => {
+    expect(CARD_RATIO).toBe(0.8);
+    expect(imageFit(0.8)).toBe("cover");
+    expect(imageFit(0.75)).toBe("cover");
+    expect(imageFit(0.88)).toBe("cover");
+    expect(imageFit(0.72)).toBe("cover");
+    expect(imageFit(0.71)).toBe("contain");
+    expect(imageFit(0.89)).toBe("contain");
+    expect(imageFit(1)).toBe("contain");
+    expect(imageFit(0.5625)).toBe("contain");
+    expect(imageFit(1, 1)).toBe("cover");
+  });
+
+  it("toda peça real guarda a proporção da foto original", () => {
+    for (const p of products) {
+      expect(p.ratio).toBeGreaterThan(0.4);
+      expect(p.ratio).toBeLessThan(1.6);
+      expect(p.image).toMatch(/-800\.webp$/);
+    }
   });
 });

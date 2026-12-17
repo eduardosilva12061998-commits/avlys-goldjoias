@@ -13,6 +13,7 @@ const p: Product = {
   imageSmall: "",
   placeholder: "",
   instagram: "",
+  ratio: 0.8,
 };
 
 describe("WhatsApp", () => {

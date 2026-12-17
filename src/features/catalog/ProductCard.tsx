@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { categoryLabel } from "../../domain/catalog";
+import { categoryLabel, imageFit } from "../../domain/catalog";
 import type { Product } from "../../domain/types";
 import { LazyImage } from "../../ui/LazyImage";
 import { TiltCard } from "../../ui/TiltCard";
@@ -22,6 +22,8 @@ export function ProductCard({ product, onOpen, priority }: Props) {
           placeholder={product.placeholder}
           alt={product.name}
           className="card__media"
+          fit={imageFit(product.ratio)}
+          ratio={product.ratio}
           priority={priority}
         />
         {product.featured && <span className="badge">Destaque</span>}

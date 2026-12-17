@@ -50,4 +50,16 @@ export function categoryLabel(id: CategoryId): string {
   return categories.find((c) => c.id === id)?.label ?? id;
 }
 
+/** Proporção do quadro das fotos nos cards (4:5, a do feed do Instagram). */
+export const CARD_RATIO = 0.8;
+
+/**
+ * Como encaixar a foto no quadro 4:5 sem esconder a peça:
+ * perto de 4:5 preenche o quadro ("cover", corte mínimo);
+ * muito diferente (quadrada, vertical de story) mostra a foto inteira ("contain").
+ */
+export function imageFit(ratio: number, frame: number = CARD_RATIO): "cover" | "contain" {
+  return Math.abs(ratio - frame) <= 0.08 + 1e-9 ? "cover" : "contain";
+}
+
 export const featuredProducts = (list: readonly Product[] = products): Product[] => list.filter((p) => p.featured);

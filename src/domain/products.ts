@@ -1,6 +1,7 @@
 import type { Product } from "./types";
 
 // Gerado a partir do Instagram @avlys_goldjoias (base de dados de produtos).
+// Fotos no formato original do post (sem recorte); ratio = largura / altura.
 export const products: readonly Product[] = [
   {
     "id": "dgpxl59zyww",
@@ -8,10 +9,11 @@ export const products: readonly Product[] = [
     "category": "brincos",
     "description": "Brinco dourado com detalhes rosé no centro. Delicado e apaixonante.",
     "featured": true,
-    "image": "/produtos/dgpxl59zyww-640.webp",
-    "imageSmall": "/produtos/dgpxl59zyww-320.webp",
-    "placeholder": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAABQAgCdASoQABAAA4BaJbACdADcYstbyYGIOUAA/rI/j4OEgwvt/jytADAGIBVwxjPj99R6hF+5c5d3Q5Pbzw5YEh3jve+oDfKLQqE0mR8bbZ4ZLVmlVH0/27jHhdtsbskhRfCNDzmq754pk5fcI0FGsBOxCbIwAAA=",
-    "instagram": "https://www.instagram.com/p/DgPxL59zYwW/"
+    "image": "/produtos/dgpxl59zyww-800.webp",
+    "imageSmall": "/produtos/dgpxl59zyww-400.webp",
+    "placeholder": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAABwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JbACdAYye7KxTFvCCsklELoCdgAD98Hppbpp/+WsABFuEfrU5EcaVRakO7uJWl1Wyk5F5XZc9OQTK9OARFR7/CvSSnkPSzUCFJ5PqtjKrnQiqnIfflGTwSaexTFzd87j7u43T31+fkk9rXrnSR/zhFbO2hjzAtSGrVDlH9wkIeP8k0AA=",
+    "instagram": "https://www.instagram.com/p/DgPxL59zYwW/",
+    "ratio": 0.8056
   },
   {
     "id": "ddrbrorttfl",
@@ -19,10 +21,11 @@ export const products: readonly Product[] = [
     "category": "brincos",
     "description": "Brinco em tom dourado com cravação em zircônias e pedra central vermelha. Do dia a dia às ocasiões especiais.",
     "featured": true,
-    "image": "/produtos/ddrbrorttfl-640.webp",
-    "imageSmall": "/produtos/ddrbrorttfl-320.webp",
-    "placeholder": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAwAgCdASoQABAAA4BaJbACdAEKTZeabciWyAD+8uU80LYi9Imrhlzga7XRA/wIRVk8orwGVI+KbfnyIFoJDl7jryx06A/zsQ6DKVJOVyQdi+d1TSZutj8HcZQCxu3wwawxwAAA",
-    "instagram": "https://www.instagram.com/p/DdrbrORTTfL/"
+    "image": "/produtos/ddrbrorttfl-800.webp",
+    "imageSmall": "/produtos/ddrbrorttfl-400.webp",
+    "placeholder": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAACQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JbACdMoAlwRgR9cBBG/qJn7outAAA/uPKwUqL+aW1jbpOJskl+1va8Zps8VMsPp3rCfw5q/SS+t2hCVk8yHWK3km7XGjWmt292PXvsujCJyO3cP8v29bvu5sT1K3QPN9Iy2SPCsvdiq7K/zrm0Z+mRN3PBhBHygPwIBCW8nsN2Ol5pXVOAA==",
+    "instagram": "https://www.instagram.com/p/DdrbrORTTfL/",
+    "ratio": 0.75
   },
   {
     "id": "dggjhtsti7t",
@@ -30,10 +33,11 @@ export const products: readonly Product[] = [
     "category": "brincos",
     "description": "Par Sol & Lua banhado a ouro. Um charme cheio de significado.",
     "featured": true,
-    "image": "/produtos/dggjhtsti7t-640.webp",
-    "imageSmall": "/produtos/dggjhtsti7t-320.webp",
-    "placeholder": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAQCdASoQABAAA4BaJZwAD5Gtaqp0fQAA/ptUwFKzyV9zY45mywUwyF80mEVnhGV3Cy0Sal5nislLVQT9dLceJIfSZURgsRXMkkM5Z9T8VTRPMEQNx6uHI4cAAA==",
-    "instagram": "https://www.instagram.com/p/DggJHtSTI7T/"
+    "image": "/produtos/dggjhtsti7t-800.webp",
+    "imageSmall": "/produtos/dggjhtsti7t-400.webp",
+    "placeholder": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADwAwCdASoQABMAPu1iqU2ppaOiMAgBMB2JQAAL2j80JNWcpUuZO4kAAPazW3DI8b53pa/iQjOcjj0iixCy8Xs9Gu4130ZwXAA6qWq5xAcu2hVmxBEAbttRy8xW9i3b+JKDTV1/CGMmPXxE3pKmYF/md9cWvl31VAA=",
+    "instagram": "https://www.instagram.com/p/DggJHtSTI7T/",
+    "ratio": 0.8225
   },
   {
     "id": "dgnkfbvfljb",
@@ -41,10 +45,11 @@ export const products: readonly Product[] = [
     "category": "brincos",
     "description": "A magia do Natal nos seus acessórios: argola com estrelinhas.",
     "featured": true,
-    "image": "/produtos/dgnkfbvfljb-640.webp",
-    "imageSmall": "/produtos/dgnkfbvfljb-320.webp",
-    "placeholder": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQAgCdASoQABAAA4BaJbACdAEX9Wnhii+AAPuh1fc2xU5D47BhHYEh0Uv1ZsndRm+eqwUf20YgiypSRT1Jv9b4OG8lrCfbCaqtmxINqrR7sfv7qdm5ChUsHdruGC6NBapyADAAAAA=",
-    "instagram": "https://www.instagram.com/p/DgNkfbvFlJb/"
+    "image": "/produtos/dgnkfbvfljb-800.webp",
+    "imageSmall": "/produtos/dgnkfbvfljb-400.webp",
+    "placeholder": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JQBOgBD3XVLGh/QePMcLqYAD+4NtAnxoijbjNeQXaDSY3pAp6XNJqq6CcztkWf7VYHdg9qhQd0cp9WRqSYJJh0Nnr1Vg94M3H42L/zVG2QGtV41H6vOzfljD/FsqXI79qBmsuyWxXYmWilFtTYoAA",
+    "instagram": "https://www.instagram.com/p/DgNkfbvFlJb/",
+    "ratio": 0.7504
   },
   {
     "id": "dgygx-utxud",
@@ -52,10 +57,11 @@ export const products: readonly Product[] = [
     "category": "brincos",
     "description": "Ponto de luz disponível nas cores azul e verde. Brilho e sofisticação em cada detalhe.",
     "featured": false,
-    "image": "/produtos/dgygx-utxud-640.webp",
-    "imageSmall": "/produtos/dgygx-utxud-320.webp",
-    "placeholder": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADwAQCdASoQABAAA4BaJYgCdADpuNkkNgAA/urp+TchOEJ603zgBc8QmEvU/c3WtLS4EeOGhfYCi9qWZSEU4PHp2gT+9WKABQ3AA4XMGdw/nQYHXS2oXz6YZCj1TsAA",
-    "instagram": "https://www.instagram.com/p/DgYGx_uTxUd/"
+    "image": "/produtos/dgygx-utxud-800.webp",
+    "imageSmall": "/produtos/dgygx-utxud-400.webp",
+    "placeholder": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JQBOmUAS34bM0OsFwxUz78AD+1eR4UusKDjIWMR1hmSClSTZfX7aTrP0h4POFQMoPVyS056wDSSp0Qol1TaBpNXmumhrqk9n7p3hqk7SbSRgm8DsxqPQYjj3v+7xb3jzj4WaYWyoQLrz6/TVioGCPQAA=",
+    "instagram": "https://www.instagram.com/p/DgYGx_uTxUd/",
+    "ratio": 0.8056
   },
   {
     "id": "dgyklqpzgyz",
@@ -63,10 +69,11 @@ export const products: readonly Product[] = [
     "category": "brincos",
     "description": "Brincos de coração delicados, perfeitos para presentear.",
     "featured": false,
-    "image": "/produtos/dgyklqpzgyz-640.webp",
-    "imageSmall": "/produtos/dgyklqpzgyz-320.webp",
-    "placeholder": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABQAgCdASoQABAAA4BaJQBOgMXDqOBgessWqgAA/rep805rlRyH0TnKfXoLxuHfrdzlhdWROJ4Yjq0hZCB2TPvb4EHlEMpqBg35lYkTVYOWSnveApV11aa9WQ3GD61f3m0HAvdyLiY7dU94AAA=",
-    "instagram": "https://www.instagram.com/p/DgYKlqPzgYZ/"
+    "image": "/produtos/dgyklqpzgyz-800.webp",
+    "imageSmall": "/produtos/dgyklqpzgyz-400.webp",
+    "placeholder": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACQAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JYwAAP9fAalapgtesAPyL26amMddRMQqTEbb7AKj8MqlpfL0Wuu5pGwDXFxKoLP1Ex6fowwc6+q3DxAi8RMGFJcIg9lfQeWFiLIFc8h4O8AAA",
+    "instagram": "https://www.instagram.com/p/DgYKlqPzgYZ/",
+    "ratio": 0.76
   },
   {
     "id": "dd1vv6-trzv",
@@ -74,10 +81,11 @@ export const products: readonly Product[] = [
     "category": "brincos",
     "description": "Brinco em formato de coração, com pedras brilhantes. Elegante e moderno.",
     "featured": false,
-    "image": "/produtos/dd1vv6-trzv-640.webp",
-    "imageSmall": "/produtos/dd1vv6-trzv-320.webp",
-    "placeholder": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAwAgCdASoQABAAA4BaJbACdAEDpL9bhXnHQAD+3jNQWQDZR3hJJWXLQpkbjKfvuYMy4DW9pNDsclb41Gcy5AP4CaRuAYtV1jLehxrqq93WhUCvbqsPhuj+W35T94y6AAA=",
-    "instagram": "https://www.instagram.com/p/Dd1vv6_TRzV/"
+    "image": "/produtos/dd1vv6-trzv-800.webp",
+    "imageSmall": "/produtos/dd1vv6-trzv-400.webp",
+    "placeholder": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAABQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JagCdMoADa3Og3p5m5St7OXQAAPa+VZjVKSpTQjwA7MGiu8HaZy+J08mL07nIdxp0k7lZU+PdZzZMqIeBTu5M4VMnOCIHPLfK/tbHeXkr14obrHZtVu6jAhuM/V8CND5pTLVf9Xsef19NjWRit88VaW5XvO0Dr1eK02axwEs0mN6+QvxzeJc+BCc63dChwAA=",
+    "instagram": "https://www.instagram.com/p/Dd1vv6_TRzV/",
+    "ratio": 0.8006
   },
   {
     "id": "dgpsonitmyn",
@@ -85,10 +93,11 @@ export const products: readonly Product[] = [
     "category": "brincos",
     "description": "Brinco pequeno em forma de flor, delicado e elegante.",
     "featured": false,
-    "image": "/produtos/dgpsonitmyn-640.webp",
-    "imageSmall": "/produtos/dgpsonitmyn-320.webp",
-    "placeholder": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAQAgCdASoQABAAA4BaJbACdAC95INV3QMgAP6tptwNvYqxsS3tW5y+O8oDk9wRZBD4eTmva/Eqmu9ew+r7EKPRQADVaFaXPUsmzyq8eQeVEwoaz5eBFPiGLY8lsDdg0d9Iorxi7vo20uOB9k6yQwYcLUtphJcP2wBYlfRUF4AAAA==",
-    "instagram": "https://www.instagram.com/p/DgPsONITmyn/"
+    "image": "/produtos/dgpsonitmyn-800.webp",
+    "imageSmall": "/produtos/dgpsonitmyn-400.webp",
+    "placeholder": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAACQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JbACdMoR3ACxYGza9AYZX+FWH04AA/sGvamzvYUD/dmGQ2ywHwgc3rXzgs3AzUmSkC9wPoRWxI+54bi0cYVoxWO5+zIP2Myn0ijrW6ZwQMC5BQEnvzaVlayyrETho+33+HciMyJG3qwWVSmCq3f/evhWAHBimlQAAAA==",
+    "instagram": "https://www.instagram.com/p/DgPsONITmyn/",
+    "ratio": 0.8056
   },
   {
     "id": "dgnycuvzmgd",
@@ -96,10 +105,11 @@ export const products: readonly Product[] = [
     "category": "brincos",
     "description": "Brinco sol cravejado. Era o sol que faltava no seu look.",
     "featured": false,
-    "image": "/produtos/dgnycuvzmgd-640.webp",
-    "imageSmall": "/produtos/dgnycuvzmgd-320.webp",
-    "placeholder": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADwAQCdASoQABAAA4BaJZQC7AD0qP+R/AAA/sUJ4g8cuVIK95Z1eedjP9MVqAAA",
-    "instagram": "https://www.instagram.com/p/DgNYCuvzmgD/"
+    "image": "/produtos/dgnycuvzmgd-800.webp",
+    "imageSmall": "/produtos/dgnycuvzmgd-400.webp",
+    "placeholder": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoQABAAA4BaJZQAAxeeAbtDAAD+xQgkWj2rIUe+XuRlxjoHG0gRQL3+2o0JvojQAAA=",
+    "instagram": "https://www.instagram.com/p/DgNYCuvzmgD/",
+    "ratio": 1.0
   },
   {
     "id": "deeyjfsz0uz",
@@ -107,10 +117,11 @@ export const products: readonly Product[] = [
     "category": "brincos",
     "description": "A combinação perfeita: um charme em forma de brinco.",
     "featured": false,
-    "image": "/produtos/deeyjfsz0uz-640.webp",
-    "imageSmall": "/produtos/deeyjfsz0uz-320.webp",
-    "placeholder": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQABAAA4BaJaACdAEN+pLyIzIAAP73EFhZ/acpup37o3eROaNnTtvFdUlZU4AanUq8eSREmCcnQb4UiRAsG07Ox7qB4EAzrolePgyG1NxtBRAA",
-    "instagram": "https://www.instagram.com/p/DeeyJfSz0uZ/"
+    "image": "/produtos/deeyjfsz0uz-800.webp",
+    "imageSmall": "/produtos/deeyjfsz0uz-400.webp",
+    "placeholder": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAABQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JQBOmUABgKf2VZ9X4+4ivRLYAAP7quAZpNDJGMINEujS80NhXqvUeBGpX81lghfA1A/e06NWCNzxzP1g/ZjE/Uo/tFttq7JSuhFQ9wah6H1RJ+jM9PPHHIPJFbcbtcAA=",
+    "instagram": "https://www.instagram.com/p/DeeyJfSz0uZ/",
+    "ratio": 0.8048
   },
   {
     "id": "ddo2huktlbq",
@@ -118,10 +129,11 @@ export const products: readonly Product[] = [
     "category": "brincos",
     "description": "Brinco pequeno com pedrinhas brilhantes, para um perfil discreto e elegante.",
     "featured": false,
-    "image": "/produtos/ddo2huktlbq-640.webp",
-    "imageSmall": "/produtos/ddo2huktlbq-320.webp",
-    "placeholder": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAABQAgCdASoQABAAA4BaJbACdAEfUrY2algmfgAA/vfNLuiEoXvYQZHgc2dRmydU6Gonx88PuKztbNFp+OBEeTeYveVqMwugJkzIosmr1VKDOdciZc/5v3KX8kOAAA==",
-    "instagram": "https://www.instagram.com/p/Ddo2hUkTLbq/"
+    "image": "/produtos/ddo2huktlbq-800.webp",
+    "imageSmall": "/produtos/ddo2huktlbq-400.webp",
+    "placeholder": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAAAQBQCdASoQABUAPu1iqU2ppaOiMAgBMB2JagCdMoKP/KAEMABt9phQVt/ztkzGBK9YAP7k5W/7WoW/IQTnYCWAHXOtm6rBP6qmAOagqaMCu5gM1aB+yirMPyVzrTZMORRQcM1cG8jxYKkl9mRtfRBTCdv8zNs3OMNX01sgwXF3KD4tr1V8oBr2QxUdIkpx0ESyA79toK3SNvPhC7mKOodM+gAAAA==",
+    "instagram": "https://www.instagram.com/p/Ddo2hUkTLbq/",
+    "ratio": 0.7753
   },
   {
     "id": "dd4sw18lvxt",
@@ -129,10 +141,11 @@ export const products: readonly Product[] = [
     "category": "brincos",
     "description": "Pequeno e delicado, um acessório marcante e ousado na medida certa.",
     "featured": false,
-    "image": "/produtos/dd4sw18lvxt-640.webp",
-    "imageSmall": "/produtos/dd4sw18lvxt-320.webp",
-    "placeholder": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAABQAgCdASoQABAAA4BaJbACdLoAAjapn878EwAA/vhUjtnBNKBKJy7vfsth8HKmlV6gKAux2hvfsEAsFiMxX0anlVxQc1vW3rDu1QqRIJYxjAby40X/lVM3+go8QXvhcNNh39/Fud5FjZCtpRFqGEXOAAA=",
-    "instagram": "https://www.instagram.com/p/Dd4SW18lvxt/"
+    "image": "/produtos/dd4sw18lvxt-800.webp",
+    "imageSmall": "/produtos/dd4sw18lvxt-400.webp",
+    "placeholder": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAABQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JbACdMoRwAB6+K2x5bDT6EP64AP6KJXCZp4uGn6ZiRSxQTkDofDx35p/GuiAsdZ1BlOVgWLFgSda/nliLIZcRGO9Yn+fZBNnsSxn5ROTqgVURQgFeNBPAH/G5LAr8tBHARoopm/RIg3gFJdhH2WOac3Vacz87sKpr/acWuasQuDFAAAA=",
+    "instagram": "https://www.instagram.com/p/Dd4SW18lvxt/",
+    "ratio": 0.8003
   },
   {
     "id": "dduetwyzwwp",
@@ -140,10 +153,11 @@ export const products: readonly Product[] = [
     "category": "brincos",
     "description": "Use e ouse: argola banhada a ouro.",
     "featured": false,
-    "image": "/produtos/dduetwyzwwp-640.webp",
-    "imageSmall": "/produtos/dduetwyzwwp-320.webp",
-    "placeholder": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwAgCdASoQABAAA4BaJbACdAYvXkrouASF0AD+8152sM9YnUXgBg2vGRvivQsevh27YZZPVgKrSKYHrave/VNmoeqFE6OvsBwAD6evBolGj+OW+ckAVzOrBzyocxVhMhf0mdd9T+i/EqEr5eBAlo29CbB2uQGQAAA=",
-    "instagram": "https://www.instagram.com/p/DduEtwyzWWP/"
+    "image": "/produtos/dduetwyzwwp-800.webp",
+    "imageSmall": "/produtos/dduetwyzwwp-400.webp",
+    "placeholder": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JbACdMoADYtRnbHuEAuqRrQcAAP7vkRz8o53bSaJEi3on3EJTCdBK4Ej7JgIspbkHHhp5Q7QZjOOuY7zDI6AQfwgUKy17XtujeE+v85CPpOP3cDXU8PAU3ahW+0E6q3U84VTYzHLxj5WGu0vj+7GZHTiN3RPDijWebbJ+gzbDeIvXGN0VAAAA",
+    "instagram": "https://www.instagram.com/p/DduEtwyzWWP/",
+    "ratio": 0.75
   },
   {
     "id": "ddw4rjbzcvd",
@@ -151,10 +165,11 @@ export const products: readonly Product[] = [
     "category": "brincos",
     "description": "Peça Magold com brilho e acabamento banhado a ouro.",
     "featured": false,
-    "image": "/produtos/ddw4rjbzcvd-640.webp",
-    "imageSmall": "/produtos/ddw4rjbzcvd-320.webp",
-    "placeholder": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAwAgCdASoQABAAA4BaJbACdAEeojd5/johAAD+9XB1Y558SV4XcPKPsDOKbFrj7p4ZROXirzsgLJS55ie0Xihjm+TXJktnbQubAwAA",
-    "instagram": "https://www.instagram.com/p/Ddw4RjbzcvD/"
+    "image": "/produtos/ddw4rjbzcvd-800.webp",
+    "imageSmall": "/produtos/ddw4rjbzcvd-400.webp",
+    "placeholder": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JaACdMoADQUSSR3JWobgidfAA/tIs/Dt+6Cz6MGa4a1YrKdhbycWLblJIJfBRL1EpaGIhJBWCGtD+DeljvWeW5eFNi12v69CuqP9mD+tu+x4hjbgWAA==",
+    "instagram": "https://www.instagram.com/p/Ddw4RjbzcvD/",
+    "ratio": 0.8194
   },
   {
     "id": "dfpyoitgbjd",
@@ -162,10 +177,11 @@ export const products: readonly Product[] = [
     "category": "brincos",
     "description": "Variedade de brincos infantis e adultos. Temos também pingentes.",
     "featured": false,
-    "image": "/produtos/dfpyoitgbjd-640.webp",
-    "imageSmall": "/produtos/dfpyoitgbjd-320.webp",
-    "placeholder": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADwAQCdASoQABAAA4BaJbACdAED8ncDzHAAzj5EOtceTGeraaAFgHB+oU4HsPhdHOhpLQW6kZEi5+pMhIEt1hI8WffpOeeablU5jpEcTzQXJXfW2Zvy7jt+Poz78NQA8q4AAA==",
-    "instagram": "https://www.instagram.com/p/DfpyOITGBjd/"
+    "image": "/produtos/dfpyoitgbjd-800.webp",
+    "imageSmall": "/produtos/dfpyoitgbjd-400.webp",
+    "placeholder": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwBACdASoQABEAPu1iqU2ppaOiMAgBMB2JagCdMoMYADYNDZyKyQHLpfFDgAD+trYIL1rhNA603NfAwKBERexOLYLigDho0vUHNQu7oo5kQNWG99Kc6dUIq9EDFUnkRddljAco57UgEvueQsWuY5cQqgQAN205O2iy8y1fWHcAnxQYgAA=",
+    "instagram": "https://www.instagram.com/p/DfpyOITGBjd/",
+    "ratio": 0.9334
   },
   {
     "id": "dduhce4trlx",
@@ -173,10 +189,11 @@ export const products: readonly Product[] = [
     "category": "aneis",
     "description": "Anel com elegância e sofisticação para todas as ocasiões.",
     "featured": true,
-    "image": "/produtos/dduhce4trlx-640.webp",
-    "imageSmall": "/produtos/dduhce4trlx-320.webp",
-    "placeholder": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQABAAA4BaJbACdAEPArS8dgAA/ujdU9G9zPeYKv+qVWu2Z5CiGPQLt5z7d71g5C+MZLVAozpUArxNKcyn+KHmttCPAAAA",
-    "instagram": "https://www.instagram.com/p/DduHcE4TRlx/"
+    "image": "/produtos/dduhce4trlx-800.webp",
+    "imageSmall": "/produtos/dduhce4trlx-400.webp",
+    "placeholder": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JZACdMoADS/3t32i/GBi+QDkQAP7LHDK4s4gkZ8UfLeRzMZfhspnDvrbMEoStBe0/nHLziQT2JKNK7uzCAYK2q4Txoz1JRPcQ//iqHLSX4jQJhEuzQ0scK1gAAA==",
+    "instagram": "https://www.instagram.com/p/DduHcE4TRlx/",
+    "ratio": 0.803
   },
   {
     "id": "ddquu--zvn1",
@@ -184,10 +201,11 @@ export const products: readonly Product[] = [
     "category": "aneis",
     "description": "Anéis Magold banhados a ouro com acabamento impecável.",
     "featured": false,
-    "image": "/produtos/ddquu--zvn1-640.webp",
-    "imageSmall": "/produtos/ddquu--zvn1-320.webp",
-    "placeholder": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwAgCdASoQABAAA4BaJbACdAYv/d1fbZflgAD+lEpsZaK/HE/b78N7VINvo4gG0+im/bgLBylVDmcvtiCxfN2PcB3yEEY/1yjQtI8JqrXVIqkUUvVwz2zlEvXa8KXq4XLRu8WLEu2nW8YMwAA=",
-    "instagram": "https://www.instagram.com/p/DdquU--zvn1/"
+    "image": "/produtos/ddquu--zvn1-800.webp",
+    "imageSmall": "/produtos/ddquu--zvn1-400.webp",
+    "placeholder": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JbACdMoRwACGx+1aJ+7uU9t0AAPWGuzPanWWyWS+UBnmcPKnuYgEBNyaHi8tP84AU5P72vMNwgkptWhdrrHXB7WenQhcuAaou/NRTo0KVPfdIHM4Hzl52JSDpVaMr036RS7maaEUr/6JIaR09PU9A5jkye5gV7u/5j8nOYAA=",
+    "instagram": "https://www.instagram.com/p/DdquU--zvn1/",
+    "ratio": 0.75
   },
   {
     "id": "dd2orkblig-",
@@ -195,10 +213,11 @@ export const products: readonly Product[] = [
     "category": "colares",
     "description": "Colar Magold delicado com detalhe em pedra escura.",
     "featured": false,
-    "image": "/produtos/dd2orkblig--640.webp",
-    "imageSmall": "/produtos/dd2orkblig--320.webp",
-    "placeholder": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAwAgCdASoQABAAA4BaJbACdAD1c3jcyFqRAAD+2tfYe5UxTdOe7xI3Hec2LnFTWv8TINoUVopW41lzEbGPaSK6bpagk/B/SzE2lbjOsCYAAA==",
-    "instagram": "https://www.instagram.com/p/Dd2orkbliG-/"
+    "image": "/produtos/dd2orkblig--800.webp",
+    "imageSmall": "/produtos/dd2orkblig--400.webp",
+    "placeholder": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAADQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JbACdMoRwN0AKwACaO/Tx/p23RRuScADMl7bqhR+7ZsDDm7u9DagbCV2KoZSGJhT3abaZeIkFb8Pi424Nx2XlT9C0l9Qzyj6F5Fn/zfFGEPIyH0T56ankGK8x0ruTQFOQ3RRQxS986a4sdZGg1UthTXXU2tZYJRmbpoMAAAA=",
+    "instagram": "https://www.instagram.com/p/Dd2orkbliG-/",
+    "ratio": 0.75
   },
   {
     "id": "dglcxbazsuq",
@@ -206,10 +225,11 @@ export const products: readonly Product[] = [
     "category": "colares",
     "description": "Colares femininos charmosos e elegantes.",
     "featured": true,
-    "image": "/produtos/dglcxbazsuq-640.webp",
-    "imageSmall": "/produtos/dglcxbazsuq-320.webp",
-    "placeholder": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQABAAA4BaJaACdADhSYsepuAAAP7qRpfzDTcOjiGwWbp7CzHlmASVIwqAJtw78Vv3wTuw/p0MceQLPD+2a980VX38dShUL9yaw0a8KW22CAAA",
-    "instagram": "https://www.instagram.com/p/DgLCXBAzsuQ/"
+    "image": "/produtos/dglcxbazsuq-800.webp",
+    "imageSmall": "/produtos/dglcxbazsuq-400.webp",
+    "placeholder": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAACQBACdASoQABwAPu1iqU2ppaOiMAgBMB2JYgCdMoR3BtWhT1fw62OLucSYuAAA/t2bUPXxWXOMR2BCPZswyIcw+9DwMxD5udarh2k4jbSfDPZiKK6Jdqkut1s9ANNtRziRQVEj0RmQD9DK37rP1XJ5+05oc7owzR3TJMmoYAzdGmDNDKt0kI3VJr5irryAAAA=",
+    "instagram": "https://www.instagram.com/p/DgLCXBAzsuQ/",
+    "ratio": 0.5633
   },
   {
     "id": "dgsuoyrlgth",
@@ -217,10 +237,11 @@ export const products: readonly Product[] = [
     "category": "prata",
     "description": "Prata 925 legítima: brilho, resistência e autenticidade para usar todo dia. Não escurece e não descasca.",
     "featured": true,
-    "image": "/produtos/dgsuoyrlgth-640.webp",
-    "imageSmall": "/produtos/dgsuoyrlgth-320.webp",
-    "placeholder": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAABQAgCdASoQABAAA4BaJbACdAD1e6/a48UJZzAA/vK0rsN27wa+B9oifwfh3gKGnxAGq5Nhic53Eq4/mIKo0xkAAAA=",
-    "instagram": "https://www.instagram.com/p/DgSuOyRlgtH/"
+    "image": "/produtos/dgsuoyrlgth-800.webp",
+    "imageSmall": "/produtos/dgsuoyrlgth-400.webp",
+    "placeholder": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAACwAwCdASoQABUAPu1iqU2ppaQiMAgBMB2JbACdACGWKwjyntu7sAD+6ZuF/FFWk76JGsYXjkOf+dpdX+lcDQB49p+3stgj1b154zjr9afmIk1ka9fE5X5KQI0tivTvPDEQl65gBQkzFTsEzTEQjgAA",
+    "instagram": "https://www.instagram.com/p/DgSuOyRlgtH/",
+    "ratio": 0.7496
   },
   {
     "id": "dfkoxf1tuhk",
@@ -228,10 +249,11 @@ export const products: readonly Product[] = [
     "category": "pulseiras",
     "description": "Pulseira banhada a ouro com contas pretas. Garanta já a sua.",
     "featured": false,
-    "image": "/produtos/dfkoxf1tuhk-640.webp",
-    "imageSmall": "/produtos/dfkoxf1tuhk-320.webp",
-    "placeholder": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoQABAAA4BaJZgCdAD5OpASp8sAAP5xaw7rl2yS3V4K62E57XrofKi0Au0a5mGskP1WxeuLmyIo7s7RaXaAAA==",
-    "instagram": "https://www.instagram.com/p/DfKOXF1TuhK/"
+    "image": "/produtos/dfkoxf1tuhk-800.webp",
+    "imageSmall": "/produtos/dfkoxf1tuhk-400.webp",
+    "placeholder": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACQAQCdASoQABAAA4BaJZF9qRgAiwAA/ubk9fK/5Y4WAIXVYDHRlsRoJ+qqevxu615+5FwAAAA=",
+    "instagram": "https://www.instagram.com/p/DfKOXF1TuhK/",
+    "ratio": 1.0141
   },
   {
     "id": "dgleyktzwrc",
@@ -239,10 +261,11 @@ export const products: readonly Product[] = [
     "category": "pulseiras",
     "description": "Pulseiras femininas para montar o seu mix.",
     "featured": false,
-    "image": "/produtos/dgleyktzwrc-640.webp",
-    "imageSmall": "/produtos/dgleyktzwrc-320.webp",
-    "placeholder": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAwAgCdASoQABAAA4BaJbACdAYstnlGUwbYKAD+YCnC5wPsVooe50OYGdTYDtbwbg9sUk3MonpCdg/ZYOFRtcOvt3jLiokOt+RBByy6kqa/DkYwICtwlX+J8tS9BMYTVfIfGBqs97CtkCE3xWh8YWAA",
-    "instagram": "https://www.instagram.com/p/DgLEykTzWRc/"
+    "image": "/produtos/dgleyktzwrc-800.webp",
+    "imageSmall": "/produtos/dgleyktzwrc-400.webp",
+    "placeholder": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAACQBACdASoQABwAPu1iqU2ppaOiMAgBMB2JbACdLwAVioz2k77RptxvpX+TfYAA/q+ar0pEx4swrVHdrXp8RsQdvvVCUKOyxv5hjYEirOBUmU6AxXk3o4bkXwXbnkAMqzU4Z6SNLQEK/5a6EVQaLgJ+vhWvPQutC/kC6V9FbK5QuuTjLY6kDYeRXuILaeC9HnpsoxQlXnoM/Ir5lYeRpEegDfj2gAAA",
+    "instagram": "https://www.instagram.com/p/DgLEykTzWRc/",
+    "ratio": 0.5631
   },
   {
     "id": "dgcfjsglvci",
@@ -250,10 +273,11 @@ export const products: readonly Product[] = [
     "category": "pulseiras",
     "description": "Monte seu mix de pulseiras, todas disponíveis.",
     "featured": true,
-    "image": "/produtos/dgcfjsglvci-640.webp",
-    "imageSmall": "/produtos/dgcfjsglvci-320.webp",
-    "placeholder": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAABQAgCdASoQABAAA4BaJbACdAYstgWhctguuAAA/vGlcq9rbv1STVHhaIWultrukhmc+0uCLzR2HUqDIZi7FP8CjEayEmY4dbwhxLitxdIhfoxQoqv6V75V8Zy6ur/Qzr+y1x/RzgAAAA==",
-    "instagram": "https://www.instagram.com/p/DgcfJsglvcI/"
+    "image": "/produtos/dgcfjsglvci-800.webp",
+    "imageSmall": "/produtos/dgcfjsglvci-400.webp",
+    "placeholder": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAQCdASoQABAAA4BaJbACdAC6OASBqRgA/vQ6v1O6U5am2gYH3uKlbgmpcdlbGvg7aGbRW5LS41sl5gnZeOUjVJ4rCukIHuYFDTzvSPPagIBkeBait9Dcp6G4f4CAAAA=",
+    "instagram": "https://www.instagram.com/p/DgcfJsglvcI/",
+    "ratio": 1.0
   },
   {
     "id": "deeef6ulja2",
@@ -261,10 +285,11 @@ export const products: readonly Product[] = [
     "category": "pulseiras",
     "description": "Conjunto de brincos e pulseiras para compor seu visual.",
     "featured": false,
-    "image": "/produtos/deeef6ulja2-640.webp",
-    "imageSmall": "/produtos/deeef6ulja2-320.webp",
-    "placeholder": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAgCdASoQABAAA4BaJYgCdADbbQ79DYPgAP7yfJJrp3ph6go9K6zM20sVkJVqw9w67fmUzQbeMgVFoHrOn9HvsAUJAPjN5u9f5IYA",
-    "instagram": "https://www.instagram.com/p/DeEef6uljA2/"
+    "image": "/produtos/deeef6ulja2-800.webp",
+    "imageSmall": "/produtos/deeef6ulja2-400.webp",
+    "placeholder": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JQBOgBCunD/pZn/6atPUXQAD+yURbzdz3T+uxYk2QNHVXMKv8cIfkFe4IvTZCnIPAyDCg0P3sG8cbRi9CRSawVygRl/TzfIkF+wL/HIzUkjOAAAA=",
+    "instagram": "https://www.instagram.com/p/DeEef6uljA2/",
+    "ratio": 0.7504
   },
   {
     "id": "dfpz2-ntfpt",
@@ -272,10 +297,11 @@ export const products: readonly Product[] = [
     "category": "masculino",
     "description": "Pulseira masculina Magold, estilo e presença.",
     "featured": true,
-    "image": "/produtos/dfpz2-ntfpt-640.webp",
-    "imageSmall": "/produtos/dfpz2-ntfpt-320.webp",
-    "placeholder": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwAgCdASoQABAAA4BaJbACdAEfU+fSgReNgAD+votuF9Rv1dGX6jJYnlQVy3XvIgPw/BfINVgDPnFrdlxfuhZkPdTKbuWLW/N9eqidLEGqTU3gC0LBlevKGteT7xOnLP6jt/U6x9wadOoAAAA=",
-    "instagram": "https://www.instagram.com/p/Dfpz2-NTfPt/"
+    "image": "/produtos/dfpz2-ntfpt-800.webp",
+    "imageSmall": "/produtos/dfpz2-ntfpt-400.webp",
+    "placeholder": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JbACdMoACkMW30MLqcpsLOAD+fozvLZCI7VDlqNtqIFRk2fVU7HcuLpxRpUfg+cKkAsqqWpvVQFQUJBa66WEN9UVe3WE6XgJCsOF7y5IDFvt7Zv5QP0EnqlEpRRLLjjfzuFsoQdsJX6bfOB3/kluvjIAAAA==",
+    "instagram": "https://www.instagram.com/p/Dfpz2-NTfPt/",
+    "ratio": 0.7558
   },
   {
     "id": "ddxe6gtt-b0",
@@ -283,10 +309,11 @@ export const products: readonly Product[] = [
     "category": "masculino",
     "description": "Pulseiras masculinas disponíveis.",
     "featured": false,
-    "image": "/produtos/ddxe6gtt-b0-640.webp",
-    "imageSmall": "/produtos/ddxe6gtt-b0-320.webp",
-    "placeholder": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoQABAAA4BaJQBOgCGVMIjxaAAA/vR7m+6ySxRHrJGu+ItagzHfqxvwYLFrziFCpUsT2JrRBAiupVEv8KUme4zAilHjnXQ4RBIAAA==",
-    "instagram": "https://www.instagram.com/p/Ddxe6GtT-b0/"
+    "image": "/produtos/ddxe6gtt-b0-800.webp",
+    "imageSmall": "/produtos/ddxe6gtt-b0-400.webp",
+    "placeholder": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JYgCdMoADTiGN+eoX91e3DgAA/tFpenIPzebPt2xhGoOuil8wzuv4WAyG/xSlWL2qWHEtTcbgCYYId3ok9HWfHDco/LBYujDr/e+tnIqB0vfYp1v+HCy9HwldBXhiIf46pNp8fVFNu7C+UNxEAAAA",
+    "instagram": "https://www.instagram.com/p/Ddxe6GtT-b0/",
+    "ratio": 0.8054
   },
   {
     "id": "df9kenefoqb",
@@ -294,10 +321,11 @@ export const products: readonly Product[] = [
     "category": "combos",
     "description": "Combinação de brincos e anéis: o combo dos sonhos.",
     "featured": false,
-    "image": "/produtos/df9kenefoqb-640.webp",
-    "imageSmall": "/produtos/df9kenefoqb-320.webp",
-    "placeholder": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAABQAgCdASoQABAAA4BaJZgCdGuAAs3AKEWQwAAA/Zw4FaZS82aZFip4nGSgEeIIVPN4OFQFY3n8y+igAAA=",
-    "instagram": "https://www.instagram.com/p/Df9keneFoQb/"
+    "image": "/produtos/df9kenefoqb-800.webp",
+    "imageSmall": "/produtos/df9kenefoqb-400.webp",
+    "placeholder": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACwBACdASoQABIAPu1iqU2ppaOiMAgBMB2JbACdMoRwIsAAykGTlRbMdBMuyewAAP0m2C5rjjqkk+Y+AIZ5ITKqr0dKWkhQfYnPrE7MBlt5ulw6ZCsdSvlGd8TI82r5IWQuRkgwLWun1HTWu9KpcS4I2NuMASqcp+X8gl7BsEnZIgAA",
+    "instagram": "https://www.instagram.com/p/Df9keneFoQb/",
+    "ratio": 0.9137
   },
   {
     "id": "dgk9n8sfk38",
@@ -305,10 +333,11 @@ export const products: readonly Product[] = [
     "category": "colares",
     "description": "Acessório de luxo para arrasar no Natal e no Ano Novo.",
     "featured": false,
-    "image": "/produtos/dgk9n8sfk38-640.webp",
-    "imageSmall": "/produtos/dgk9n8sfk38-320.webp",
-    "placeholder": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQAgCdASoQABAAA4BaJYgCdAECkOYWILsAAPcsGkqwv9vuYkd3GjGkHHyf6/3hfRasHgdZcmywKX2s/ffsHpt3U1czU6yqlm3BP5JhyWyfb+2uBJ863o9hTR6v3JAAAAA=",
-    "instagram": "https://www.instagram.com/p/DgK9n8SFk38/"
+    "image": "/produtos/dgk9n8sfk38-800.webp",
+    "imageSmall": "/produtos/dgk9n8sfk38-400.webp",
+    "placeholder": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACwAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JZQCdMoADDdMwjfXowADbNQyayg0RH75dIkzTHhlNe/wZOjSf01fZft8kLcNSHhl5F4yhNI/yqS3rD0K5Kp1muAA=",
+    "instagram": "https://www.instagram.com/p/DgK9n8SFk38/",
+    "ratio": 0.8
   },
   {
     "id": "dgpzr-ttoh7",
@@ -316,9 +345,10 @@ export const products: readonly Product[] = [
     "category": "combos",
     "description": "Peça linda em caixinha de presente, pronta para presentear.",
     "featured": false,
-    "image": "/produtos/dgpzr-ttoh7-640.webp",
-    "imageSmall": "/produtos/dgpzr-ttoh7-320.webp",
-    "placeholder": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAwAgCdASoQABAAA4BaJbACdADib1N/dkDJUAD+6hdrC3S6SnAtBJS2XoPEjnzA99Z8rpVxvjOJJaoyOqF7sKhsZ5zs6P5Z8CgiQPm6G5tsW5OsMsBcsimsPLBKnTpayJs/fzWcvtFp8AAA",
-    "instagram": "https://www.instagram.com/p/DgPzr_TTOh7/"
+    "image": "/produtos/dgpzr-ttoh7-800.webp",
+    "imageSmall": "/produtos/dgpzr-ttoh7-400.webp",
+    "placeholder": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAACQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JbACdL1yViKwELVRY+o9Cta1JmEAA/txyjdpBZqWRoQNuXPFQR9/xCGbkaIMAcl9TfjJIWV38QTYyglOm7lKWAKtqtMYDRKkWBrUM1hO/6SY3WrEBw4TzaH9+QZI3o+PstvaE+fMW/J0uOQ1fohNxGG71GzHKPVO2BbCi6ZDS929P16UJhI5LG+f9J765F+9ns2OAAAA=",
+    "instagram": "https://www.instagram.com/p/DgPzr_TTOh7/",
+    "ratio": 0.75
   }
 ];
