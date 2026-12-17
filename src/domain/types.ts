@@ -10,6 +10,8 @@ export interface Product {
   imageSmall: string;
   placeholder: string;
   instagram: string;
+  /** largura / altura da foto original do post */
+  ratio: number;
 }
 
 export interface CartLine {

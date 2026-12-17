@@ -58,14 +58,19 @@ export default function ProductModal({ product, onClose }: Props) {
             <button ref={closeRef} type="button" className="icon-btn modal__close" onClick={onClose} aria-label="Fechar">
               <CloseIcon />
             </button>
-            <LazyImage
-              src={product.image}
-              placeholder={product.placeholder}
-              alt={product.name}
-              className="modal__media"
-              sizes="(max-width: 760px) 100vw, 420px"
-              priority
-            />
+            <div className="modal__media-wrap">
+              <LazyImage
+                src={product.image}
+                srcSmall={product.imageSmall}
+                placeholder={product.placeholder}
+                alt={product.name}
+                className="modal__media"
+                sizes="(max-width: 860px) 100vw, 460px"
+                fit="contain"
+                ratio={product.ratio}
+                priority
+              />
+            </div>
             <div className="modal__body">
               <span className="eyebrow">{categoryLabel(product.category)}</span>
               <h2 id="modal-title" className="modal__title">

@@ -71,6 +71,7 @@ export function Hero() {
               className="hero__img"
               priority
               sizes="(max-width: 900px) 90vw, 480px"
+              ratio={0.8276}
             />
           </div>
           <div className="hero__seal" aria-hidden="true">

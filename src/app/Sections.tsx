@@ -1,4 +1,4 @@
-import { featuredProducts } from "../domain/catalog";
+import { featuredProducts, imageFit } from "../domain/catalog";
 import { store } from "../domain/store";
 import { whatsappLink } from "../domain/whatsapp";
 import { useCart } from "../features/cart/CartContext";
@@ -60,6 +60,8 @@ export function Featured({ onSeeAll }: { onSeeAll: () => void }) {
                 alt={p.name}
                 className="feat__img"
                 sizes="280px"
+                fit={imageFit(p.ratio)}
+                ratio={p.ratio}
               />
               <figcaption>
                 <span>{p.name}</span>
@@ -92,6 +94,7 @@ export function ChristmasBanner() {
             alt="Mãos trocando presentes com semijoias de Natal"
             className="xmas__img"
             sizes="(max-width: 900px) 90vw, 460px"
+            ratio={0.75}
           />
         </Reveal>
         <Reveal delay={0.08} className="xmas__copy">

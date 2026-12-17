@@ -309,6 +309,7 @@ button {
   mix-blend-mode: soft-light;
 }
 .lazy-img img {
+  position: relative;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -319,6 +320,20 @@ button {
     opacity 0.5s var(--ease-out),
     filter 0.6s var(--ease-out),
     transform 0.6s var(--ease-out);
+}
+/* Foto inteira sobre o próprio fundo desfocado: nunca esconde a peça */
+.lazy-img--contain::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  background: inherit;
+  background-size: cover;
+  background-position: center;
+  filter: blur(14px) saturate(1.1);
+  opacity: 0.9;
+}
+.lazy-img--contain img {
+  object-fit: contain;
 }
 .lazy-img.is-loaded img {
   opacity: 1;
@@ -752,7 +767,7 @@ button {
   box-shadow: 0 0 0 1px rgb(233 197 106 / 0.18);
 }
 .feat__img {
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 5;
 }
 .feat__img img {
   transition:
@@ -883,7 +898,7 @@ button {
   cursor: pointer;
 }
 .card__media {
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 5;
   width: 100%;
 }
 .card__media img {
@@ -940,7 +955,7 @@ button {
   align-items: center;
 }
 .xmas__img {
-  aspect-ratio: 1;
+  aspect-ratio: 3 / 4;
   border-radius: 24px;
   box-shadow: 0 0 0 1px rgb(233 197 106 / 0.3);
 }
@@ -1118,18 +1133,25 @@ button {
 
 .modal {
   position: relative;
-  width: min(880px, 100%);
+  width: min(920px, 100%);
   max-height: calc(100dvh - 40px);
   overflow-y: auto;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   border-radius: 24px;
   background: var(--paper);
   box-shadow: 0 40px 100px -30px rgb(6 23 16 / 0.8);
 }
+.modal__media-wrap {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--emerald-900);
+}
 .modal__media {
-  aspect-ratio: 1;
+  width: 100%;
   height: 100%;
+  min-height: 460px;
 }
 .modal__body {
   display: grid;
@@ -1194,7 +1216,11 @@ button {
     left: -18px;
   }
   .modal {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .modal__media {
+    min-height: 0;
+    height: min(52dvh, 480px);
   }
   .modal__body {
     padding: 24px;

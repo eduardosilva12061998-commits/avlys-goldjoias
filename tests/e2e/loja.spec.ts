@@ -53,4 +53,24 @@ test.describe("Loja Avlys Gold Jóias", () => {
     await expect(page.getByRole("dialog", { name: "Sua sacola" })).toBeVisible();
     await ctx.close();
   });
+
+  test("no detalhe a foto não cobre o título nem os botões", async ({ page }) => {
+    await page.goto("/");
+    await page
+      .getByTestId("product-grid")
+      .getByRole("button", { name: /Ver detalhes de/ })
+      .first()
+      .click();
+    const dialog = page.getByRole("dialog").filter({ has: page.getByTestId("consultar-whatsapp") });
+    await expect(dialog).toBeVisible();
+    await page.waitForTimeout(600);
+    const img = await dialog.locator(".modal__media").boundingBox();
+    const title = await dialog.getByRole("heading", { level: 2 }).boundingBox();
+    const cta = await dialog.getByTestId("consultar-whatsapp").boundingBox();
+    if (!img || !title || !cta) throw new Error("elementos do detalhe não encontrados");
+    const overlaps = (a: typeof img, b: typeof img) =>
+      a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
+    expect(overlaps(img, title)).toBe(false);
+    expect(overlaps(img, cta)).toBe(false);
+  });
 });
