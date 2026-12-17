@@ -29,7 +29,7 @@ describe("fluxo de compra (integração)", () => {
 
     const link = within(dialog).getByTestId("finalizar-whatsapp");
     const href = decodeURIComponent(link.getAttribute("href") ?? "");
-    expect(href).toContain("wa.me/5599988361989");
+    expect(href).toContain("wa.me/5599984452072");
     expect(href).toContain(`2x ${peca.name}`);
   });
 

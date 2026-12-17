@@ -21,7 +21,7 @@ test.describe("Loja Avlys Gold Jóias", () => {
     const drawer = page.getByRole("dialog", { name: "Sua sacola" });
     await expect(drawer).toBeVisible();
     const link = drawer.getByTestId("finalizar-whatsapp");
-    await expect(link).toHaveAttribute("href", /wa\.me\/5599988361989\?text=/);
+    await expect(link).toHaveAttribute("href", /wa\.me\/5599984452072\?text=/);
     await page.keyboard.press("Escape");
     await expect(drawer).toBeHidden();
     await expect(page.getByTestId("open-cart")).toHaveAccessibleName(/1 itens/);

@@ -9,7 +9,7 @@ Site de vendas da **Avlys Gold Jóias** (semijoias Magold banhadas a ouro, garan
 O objetivo do sistema é **vender as peças do Instagram [@avlys_goldjoias](https://www.instagram.com/avlys_goldjoias/)**,
 que é a base de dados de produtos. Toda mudança precisa ajudar a vender ou manter o site confiável.
 
-- Venda: o cliente monta a sacola e o pedido vira uma mensagem no WhatsApp **(99) 98836-1989** (`5599988361989`).
+- Venda: o cliente monta a sacola e o pedido vira uma mensagem no WhatsApp **(99) 98445-2072** (`5599984452072`).
 - Preço: os posts não têm preço, então cada peça tem "Consultar preço", que abre o WhatsApp com o nome da peça.
 - Pagamento: Dinheiro, Pix e Cartão de crédito.
 - Produtos: `src/domain/products.ts` (gerado a partir dos posts) e fotos em `public/produtos/`.
