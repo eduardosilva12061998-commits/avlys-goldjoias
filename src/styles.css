@@ -670,12 +670,19 @@ button {
 }
 .hero__seal {
   position: absolute;
-  left: -40px;
-  bottom: 36px;
-  padding: 10px;
+  left: -48px;
+  bottom: 32px;
   border-radius: 999px;
-  background: var(--emerald-900);
-  box-shadow: 0 20px 40px -16px rgb(0 0 0 / 0.7);
+  box-shadow:
+    0 0 0 6px rgb(6 23 16 / 0.85),
+    0 24px 48px -16px rgb(0 0 0 / 0.75);
+}
+.brand-logo {
+  display: block;
+  border-radius: 999px;
+}
+.nav .brand-logo {
+  box-shadow: 0 0 0 1px rgb(233 197 106 / 0.35);
 }
 
 /* ---------- Seções ---------- */

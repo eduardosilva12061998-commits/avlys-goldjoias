@@ -3,9 +3,9 @@ import { useState } from "react";
 import { type CategoryFilter, categories } from "../domain/catalog";
 import { store } from "../domain/store";
 import { useCart } from "../features/cart/CartContext";
+import { BrandLogo } from "../ui/BrandLogo";
 import { Dropdown } from "../ui/Dropdown";
 import { BagIcon, InstaIcon } from "../ui/Icons";
-import { LogoEmblem } from "../ui/Logo";
 
 interface Props {
   onCategory: (c: CategoryFilter) => void;
@@ -32,7 +32,7 @@ export function Header({ onCategory }: Props) {
     >
       <div className="nav__inner container">
         <a href="#inicio" className="nav__brand" aria-label={`${store.name}, início`}>
-          <LogoEmblem size={40} />
+          <BrandLogo size={48} priority />
           <span className="nav__name">
             <span className="nav__avlys">AVLYS</span>
             <span className="nav__gold">GOLD JÓIAS</span>
