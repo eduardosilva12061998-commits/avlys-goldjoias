@@ -1,1 +1,0 @@
-import{dn as e,j as t,mn as n,on as r,sn as i}from"./newrelic-C-zf5t8E.js";import{a,o}from"./webdriver-detection-DY8a65Ub.js";var s=new a(o.LOAD_TIME);if(e){let e=i.performance;t(()=>{setTimeout(()=>{if(s.isValid||!e)return;let t=r();s.update({value:t?t.loadEventEnd:e.timing?.loadEventEnd-n})},0)},!0)}export{s as t};
