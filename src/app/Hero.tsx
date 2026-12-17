@@ -1,10 +1,10 @@
 import { motion } from "motion/react";
 import { store } from "../domain/store";
 import { whatsappLink } from "../domain/whatsapp";
+import { BrandLogo } from "../ui/BrandLogo";
 import { CursorSpotlight } from "../ui/CursorSpotlight";
 import { WhatsIcon } from "../ui/Icons";
 import { LazyImage } from "../ui/LazyImage";
-import { LogoEmblem } from "../ui/Logo";
 import { MagneticButton } from "../ui/MagneticButton";
 import { useMotionSafe } from "../ui/motion";
 
@@ -75,7 +75,7 @@ export function Hero() {
             />
           </div>
           <div className="hero__seal" aria-hidden="true">
-            <LogoEmblem size={112} />
+            <BrandLogo size={150} priority />
           </div>
         </motion.div>
       </section>

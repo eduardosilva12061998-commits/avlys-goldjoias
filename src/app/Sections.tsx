@@ -2,9 +2,9 @@ import { featuredProducts, imageFit } from "../domain/catalog";
 import { store } from "../domain/store";
 import { whatsappLink } from "../domain/whatsapp";
 import { useCart } from "../features/cart/CartContext";
+import { BrandLogo } from "../ui/BrandLogo";
 import { CardIcon, GiftIcon, InstaIcon, ShieldIcon, SparkIcon, WhatsIcon } from "../ui/Icons";
 import { LazyImage } from "../ui/LazyImage";
-import { LogoEmblem } from "../ui/Logo";
 import { MagneticButton } from "../ui/MagneticButton";
 import { Reveal } from "../ui/Reveal";
 
@@ -150,7 +150,7 @@ export function Footer() {
     <footer className="footer">
       <div className="footer__inner container">
         <div className="footer__brand">
-          <LogoEmblem size={72} />
+          <BrandLogo size={96} />
           <div>
             <strong className="footer__name">Avlys Gold Jóias</strong>
             <p className="muted">
