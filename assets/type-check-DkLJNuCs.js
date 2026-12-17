@@ -1,0 +1,1 @@
+function e(e){return e?.constructor==={}.constructor}export{e as t};

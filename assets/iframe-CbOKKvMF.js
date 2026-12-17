@@ -1,0 +1,1 @@
+function e(e){return e?e.self!==e.top:!1}export{e as t};
