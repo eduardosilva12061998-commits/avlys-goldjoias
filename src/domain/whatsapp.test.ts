@@ -42,4 +42,11 @@ describe("WhatsApp", () => {
   it("sacola vazia vira mensagem de interesse", () => {
     expect(orderMessage([], [p])).toBe("Olá, Avlys Gold Jóias! Quero conhecer as peças disponíveis.");
   });
+
+  it("peças de marca parceira levam a marca na consulta e no pedido", () => {
+    const s = { ...p, id: "s1", name: "Anel Cupcake", brand: "Sarmanho" };
+    expect(productInquiryMessage(s)).toContain('"Anel Cupcake" da marca Sarmanho');
+    expect(productInquiryMessage(p)).not.toContain("da marca");
+    expect(orderMessage([{ productId: "s1", quantity: 1 }], [s])).toContain("• 1x Anel Cupcake (Sarmanho)");
+  });
 });

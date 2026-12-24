@@ -7,14 +7,15 @@ export function whatsappLink(message: string, phone: string = store.whatsapp): s
 }
 
 export function productInquiryMessage(product: Product): string {
-  return `Olá, Avlys Gold Jóias! Quero saber o preço e a disponibilidade da peça "${product.name}". Vi no site.`;
+  const marca = product.brand ? ` da marca ${product.brand}` : "";
+  return `Olá, Avlys Gold Jóias! Quero saber o preço e a disponibilidade da peça "${product.name}"${marca}. Vi no site.`;
 }
 
 export function orderMessage(lines: readonly CartLine[], list?: readonly Product[]): string {
   const items = lines
     .map((l) => {
       const p = findProduct(l.productId, list);
-      return p ? `• ${l.quantity}x ${p.name}` : null;
+      return p ? `• ${l.quantity}x ${p.name}${p.brand ? ` (${p.brand})` : ""}` : null;
     })
     .filter((x): x is string => x !== null);
   if (items.length === 0) return "Olá, Avlys Gold Jóias! Quero conhecer as peças disponíveis.";

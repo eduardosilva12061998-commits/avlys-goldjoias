@@ -2,6 +2,7 @@ import { MotionConfig } from "motion/react";
 import { lazy, Suspense, useCallback, useState } from "react";
 import type { CategoryFilter } from "../domain/catalog";
 import { CartProvider, useCart } from "../features/cart/CartContext";
+import { BrandShowcase } from "../features/catalog/BrandShowcase";
 import { Catalog } from "../features/catalog/Catalog";
 import { BackToTop } from "../ui/BackToTop";
 import { CustomCursor } from "../ui/CustomCursor";
@@ -46,6 +47,13 @@ export function App() {
           <Hero />
           <Benefits />
           <Featured onSeeAll={() => goToCatalog("todos")} />
+          <BrandShowcase
+            brand="Sarmanho"
+            id="sarmanho"
+            eyebrow="Marca parceira"
+            title="Coleção Sarmanho"
+            text="Peças selecionadas da marca Sarmanho: anéis, colares, brincos, conjuntos e peças infantis. Toque numa peça para ver as fotos e consultar o preço no WhatsApp."
+          />
           <Catalog category={category} onCategory={setCategory} />
           <ChristmasBanner />
           <HowToBuy />

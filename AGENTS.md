@@ -118,5 +118,13 @@ As chaves ficam nos *secrets* do GitHub (ambiente `producao`), nunca no código.
 ## 6. Produtos novos
 
 Quando a Avlys postar peças novas no Instagram: abra uma Issue `nova função`, adicione as fotos
-(quadradas, `.webp` 640 e 320 px, em `public/produtos/`) e a entrada em `src/domain/products.ts`
-com `placeholder` (miniatura 16 px em base64). Não invente preço nem descrição que não esteja no post.
+(formato original, `.webp` 800 e 400 px, em `public/produtos/`) e a entrada em `src/domain/products.ts`
+com `placeholder` (miniatura 16 px em base64) e `ratio`. Não invente preço nem descrição que não esteja no post.
+
+### Marcas parceiras (ex.: Sarmanho)
+
+Peças de outra marca ficam num arquivo próprio (`src/domain/sarmanho.ts`) com `brand: "Sarmanho"`,
+sem `instagram` quando não há post, e com `gallery` para fotos extras. Elas aparecem no catálogo
+(a busca acha pela marca) e na seção `<BrandShowcase>` com âncora `#sarmanho` e link no menu.
+O detalhe dessas peças mostra "Peça original da marca X" e não promete garantia nem banho Magold.
+Para outra marca, crie o arquivo dela e mais um `<BrandShowcase>` em `src/app/App.tsx`.

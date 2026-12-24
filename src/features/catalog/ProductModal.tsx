@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useRef } from "react";
-import { categoryLabel } from "../../domain/catalog";
+import { useEffect, useRef, useState } from "react";
+import { categoryLabel, productPhotos } from "../../domain/catalog";
 import { store } from "../../domain/store";
 import type { Product } from "../../domain/types";
 import { productInquiryMessage, whatsappLink } from "../../domain/whatsapp";
@@ -21,6 +21,14 @@ export default function ProductModal({ product, onClose }: Props) {
   const safe = useMotionSafe();
   const { add, open } = useCart();
   const closeRef = useRef<HTMLButtonElement>(null);
+  const [photoIndex, setPhotoIndex] = useState(0);
+  const [lastId, setLastId] = useState<string | null>(null);
+  if ((product?.id ?? null) !== lastId) {
+    setLastId(product?.id ?? null);
+    setPhotoIndex(0);
+  }
+  const photos = product ? productPhotos(product) : [];
+  const photo = photos[photoIndex] ?? photos[0];
 
   useEffect(() => {
     if (!product) return;
@@ -59,29 +67,70 @@ export default function ProductModal({ product, onClose }: Props) {
               <CloseIcon />
             </button>
             <div className="modal__media-wrap">
-              <LazyImage
-                src={product.image}
-                srcSmall={product.imageSmall}
-                placeholder={product.placeholder}
-                alt={product.name}
-                className="modal__media"
-                sizes="(max-width: 860px) 100vw, 460px"
-                fit="contain"
-                ratio={product.ratio}
-                priority
-              />
+              <AnimatePresence initial={false} mode="popLayout">
+                {photo && (
+                  <motion.div
+                    key={photo.image}
+                    className="modal__photo"
+                    initial={safe ? { opacity: 0, filter: "blur(4px)" } : { opacity: 0 }}
+                    animate={{ opacity: 1, filter: "blur(0px)" }}
+                    exit={{ opacity: 0, transition: { duration: 0.15 } }}
+                    transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
+                  >
+                    <LazyImage
+                      src={photo.image}
+                      srcSmall={photo.imageSmall}
+                      placeholder={photo.placeholder}
+                      alt={photoIndex === 0 ? product.name : `${product.name}, foto ${photoIndex + 1}`}
+                      className="modal__media"
+                      sizes="(max-width: 860px) 100vw, 460px"
+                      fit="contain"
+                      ratio={photo.ratio}
+                      priority
+                    />
+                  </motion.div>
+                )}
+              </AnimatePresence>
+              {photos.length > 1 && (
+                <fieldset className="modal__thumbs">
+                  <legend className="sr-only">Fotos da peça</legend>
+                  {photos.map((ph, i) => (
+                    <button
+                      key={ph.image}
+                      type="button"
+                      className="modal__thumb hover-feedback"
+                      aria-label={`Ver foto ${i + 1} de ${photos.length}`}
+                      aria-pressed={i === photoIndex}
+                      onClick={() => setPhotoIndex(i)}
+                    >
+                      <img src={ph.imageSmall} alt="" loading="lazy" decoding="async" />
+                    </button>
+                  ))}
+                </fieldset>
+              )}
             </div>
             <div className="modal__body">
-              <span className="eyebrow">{categoryLabel(product.category)}</span>
+              <span className="eyebrow">
+                {categoryLabel(product.category)}
+                {product.brand ? ` · ${product.brand}` : ""}
+              </span>
               <h2 id="modal-title" className="modal__title">
                 {product.name}
               </h2>
               <p>{product.description}</p>
               <ul className="modal__perks">
-                <li>
-                  <ShieldIcon size={18} /> Garantia de {store.warrantyYears} anos
-                </li>
-                <li>Banhada a ouro, semijoias {store.brand.replace("Semijoias ", "")}</li>
+                {product.brand ? (
+                  <li>
+                    <ShieldIcon size={18} /> Peça original da marca {product.brand}
+                  </li>
+                ) : (
+                  <>
+                    <li>
+                      <ShieldIcon size={18} /> Garantia de {store.warrantyYears} anos
+                    </li>
+                    <li>Banhada a ouro, semijoias {store.brand.replace("Semijoias ", "")}</li>
+                  </>
+                )}
                 <li>Pagamento: {store.payments.join(", ")}</li>
               </ul>
               <div className="modal__actions">
@@ -107,9 +156,11 @@ export default function ProductModal({ product, onClose }: Props) {
                   Adicionar à sacola
                 </button>
               </div>
-              <a className="link-btn" href={product.instagram} target="_blank" rel="noopener noreferrer">
-                <InstaIcon size={16} /> Ver o post no Instagram
-              </a>
+              {product.instagram && (
+                <a className="link-btn" href={product.instagram} target="_blank" rel="noopener noreferrer">
+                  <InstaIcon size={16} /> Ver o post no Instagram
+                </a>
+              )}
             </div>
           </motion.div>
         </motion.div>
