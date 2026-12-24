@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  brandProducts,
   CARD_RATIO,
   categories,
   categoryLabel,
@@ -9,6 +10,7 @@ import {
   findProduct,
   imageFit,
   normalize,
+  productPhotos,
 } from "./catalog";
 import { products } from "./products";
 import type { Product } from "./types";
@@ -71,7 +73,11 @@ describe("catálogo", () => {
     for (const p of products) {
       expect(valid.has(p.category)).toBe(true);
       expect(p.image).toMatch(/^\/produtos\/.+\.webp$/);
-      expect(p.instagram).toMatch(/^https:\/\/www\.instagram\.com\/p\//);
+      if (p.brand) {
+        expect(p.instagram ?? "").toBe("");
+      } else {
+        expect(p.instagram).toMatch(/^https:\/\/www\.instagram\.com\/p\//);
+      }
     }
     expect(featuredProducts().length).toBeGreaterThan(0);
   });
@@ -95,5 +101,31 @@ describe("catálogo", () => {
       expect(p.ratio).toBeLessThan(1.6);
       expect(p.image).toMatch(/-800\.webp$/);
     }
+  });
+
+  it("separa as peças por marca parceira e acha na busca pelo nome da marca", () => {
+    const comMarca = [...list, make({ id: "4", name: "Anel Cupcake", category: "aneis", brand: "Sarmanho" })];
+    expect(brandProducts("sarmanho", comMarca).map((p) => p.id)).toEqual(["4"]);
+    expect(brandProducts("Outra", comMarca)).toEqual([]);
+    expect(filterProducts(comMarca, "todos", "sarmanho").map((p) => p.id)).toEqual(["4"]);
+  });
+
+  it("a coleção Sarmanho real tem 7 peças com fotos válidas", () => {
+    const sarmanho = brandProducts("Sarmanho");
+    expect(sarmanho).toHaveLength(7);
+    for (const p of sarmanho) {
+      for (const ph of productPhotos(p)) {
+        expect(ph.image).toMatch(/^\/produtos\/sarmanho-.+-800\.webp$/);
+        expect(ph.imageSmall).toMatch(/-400\.webp$/);
+        expect(ph.placeholder).toMatch(/^data:image\/webp;base64,/);
+      }
+    }
+  });
+
+  it("lista a foto principal primeiro e depois a galeria", () => {
+    const foto = { image: "/b-800.webp", imageSmall: "/b-400.webp", placeholder: "", ratio: 1 };
+    const p = make({ image: "/a-800.webp", gallery: [foto] });
+    expect(productPhotos(p).map((f) => f.image)).toEqual(["/a-800.webp", "/b-800.webp"]);
+    expect(productPhotos(make({}))).toHaveLength(1);
   });
 });

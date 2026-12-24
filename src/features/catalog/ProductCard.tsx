@@ -27,6 +27,7 @@ export function ProductCard({ product, onOpen, priority }: Props) {
           priority={priority}
         />
         {product.featured && <span className="badge">Destaque</span>}
+        {product.brand && <span className="badge badge--brand">{product.brand}</span>}
       </button>
       <div className="card__body">
         <span className="eyebrow">{categoryLabel(product.category)}</span>

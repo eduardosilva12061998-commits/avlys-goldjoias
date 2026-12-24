@@ -1,8 +1,9 @@
+import { sarmanhoProducts } from "./sarmanho";
 import type { Product } from "./types";
 
 // Gerado a partir do Instagram @avlys_goldjoias (base de dados de produtos).
 // Fotos no formato original do post (sem recorte); ratio = largura / altura.
-export const products: readonly Product[] = [
+const instagramProducts: readonly Product[] = [
   {
     "id": "dgpxl59zyww",
     "name": "Brinco Dourado Detalhe Rosé",
@@ -352,3 +353,5 @@ export const products: readonly Product[] = [
     "ratio": 0.75
   }
 ];
+
+export const products: readonly Product[] = [...instagramProducts, ...sarmanhoProducts];

@@ -1,5 +1,5 @@
 import { products } from "./products";
-import type { CategoryId, Product } from "./types";
+import type { CategoryId, Product, ProductPhoto } from "./types";
 
 export interface Category {
   id: CategoryId;
@@ -31,7 +31,7 @@ export function filterProducts(list: readonly Product[], category: CategoryFilte
   return list.filter((p) => {
     if (category !== "todos" && p.category !== category) return false;
     if (!q) return true;
-    return normalize(`${p.name} ${p.description}`).includes(q);
+    return normalize(`${p.name} ${p.description} ${p.brand ?? ""}`).includes(q);
   });
 }
 
@@ -63,3 +63,12 @@ export function imageFit(ratio: number, frame: number = CARD_RATIO): "cover" | "
 }
 
 export const featuredProducts = (list: readonly Product[] = products): Product[] => list.filter((p) => p.featured);
+
+/** Peças de uma marca parceira (por exemplo "Sarmanho"), na ordem do catálogo. */
+export const brandProducts = (brand: string, list: readonly Product[] = products): Product[] =>
+  list.filter((p) => p.brand !== undefined && normalize(p.brand) === normalize(brand));
+
+/** Todas as fotos da peça: a principal primeiro, depois a galeria. */
+export function productPhotos(p: Product): ProductPhoto[] {
+  return [{ image: p.image, imageSmall: p.imageSmall, placeholder: p.placeholder, ratio: p.ratio }, ...(p.gallery ?? [])];
+}
