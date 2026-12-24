@@ -1,1 +1,0 @@
-import{dn as e,j as t,mn as n,on as r,sn as i}from"./newrelic-CYNE5a70.js";import{a,o}from"./webdriver-detection-9e9jOkHS.js";var s=new a(o.LOAD_TIME);if(e){let e=i.performance;t(()=>{setTimeout(()=>{if(s.isValid||!e)return;let t=r();s.update({value:t?t.loadEventEnd:e.timing?.loadEventEnd-n})},0)},!0)}export{s as t};
