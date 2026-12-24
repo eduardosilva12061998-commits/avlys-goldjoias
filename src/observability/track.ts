@@ -4,7 +4,11 @@ export type BusinessEvent =
   | { name: "whatsapp_inquiry"; productId: string }
   | { name: "whatsapp_order"; items: number }
   | { name: "filter_category"; category: string }
-  | { name: "open_product"; productId: string };
+  | { name: "open_product"; productId: string }
+  | { name: "tryon_open"; productId: string }
+  | { name: "tryon_start"; productId: string }
+  | { name: "tryon_photo"; productId: string }
+  | { name: "tryon_capture"; productId: string };
 
 type Sink = (event: BusinessEvent) => void;
 const sinks: Sink[] = [];

@@ -128,3 +128,16 @@ sem `instagram` quando não há post, e com `gallery` para fotos extras. Elas ap
 (a busca acha pela marca) e na seção `<BrandShowcase>` com âncora `#sarmanho` e link no menu.
 O detalhe dessas peças mostra "Peça original da marca X" e não promete garantia nem banho Magold.
 Para outra marca, crie o arquivo dela e mais um `<BrandShowcase>` em `src/app/App.tsx`.
+
+## 7. Provador virtual
+
+- Código: `src/domain/tryon.ts` (lista de recortes + geometria pura, com testes), `src/features/tryon/`
+  (`TryOn.tsx` interface, `draw.ts` desenho no canvas, `engine.ts` MediaPipe).
+- O MediaPipe (`@mediapipe/tasks-vision`) só carrega quando a cliente abre o provador. O WASM é copiado
+  no build para `/mediapipe/wasm` (plugin em `vite.config.ts`); os modelos vêm do endereço oficial do Google.
+- A imagem da câmera nunca sai do aparelho. O `.htaccess` libera a câmera só para o próprio site
+  (`Permissions-Policy: camera=(self)`) e envia `/provador` para o `index.html`.
+- Peça nova no provador: recorte sem fundo em `public/provador/<id>.webp` (fundo removido, só uma peça,
+  até 360 px) e uma entrada em `tryOnItems` com `ratio`, `size` (fração da largura do rosto para brincos
+  e colares, da largura do dedo para anéis) e `anchor` (furo do brinco, argola do pingente, centro do anel).
+- Endereços: botão "Experimentar no provador" no detalhe da peça e `/provador?peca=<id do recorte>`.

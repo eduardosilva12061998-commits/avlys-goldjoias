@@ -13,6 +13,23 @@ import { Hero } from "./Hero";
 import { Benefits, ChristmasBanner, Featured, Footer, HowToBuy } from "./Sections";
 
 const CartDrawer = lazy(() => import("../features/cart/CartDrawer"));
+const TryOn = lazy(() => import("../features/tryon/TryOn"));
+
+/** /provador (ou #provador) abre o provador em tela cheia. */
+export function isTryOnRoute(path: string, hash: string): boolean {
+  return /^\/provador\/?$/.test(path) || hash === "#provador";
+}
+
+function TryOnPage() {
+  const params = new URLSearchParams(window.location.search);
+  return (
+    <main className="tryon-page">
+      <Suspense fallback={<TopLoader />}>
+        <TryOn page initialItemId={params.get("peca") ?? undefined} onClose={() => window.location.assign("/")} />
+      </Suspense>
+    </main>
+  );
+}
 
 function LazyCart() {
   const { isOpen } = useCart();
@@ -28,11 +45,22 @@ function LazyCart() {
 
 export function App() {
   const [category, setCategory] = useState<CategoryFilter>("todos");
+  const [tryOnRoute] = useState(() => isTryOnRoute(window.location.pathname, window.location.hash));
 
   const goToCatalog = useCallback((c: CategoryFilter) => {
     setCategory(c);
     document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, []);
+
+  if (tryOnRoute) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <CartProvider>
+          <TryOnPage />
+        </CartProvider>
+      </MotionConfig>
+    );
+  }
 
   return (
     <MotionConfig reducedMotion="user">
