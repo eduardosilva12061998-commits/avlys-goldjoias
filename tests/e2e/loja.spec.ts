@@ -73,4 +73,15 @@ test.describe("Loja Avlys Gold Jóias", () => {
     expect(overlaps(img, title)).toBe(false);
     expect(overlaps(img, cta)).toBe(false);
   });
+
+  test("provador: página própria e WASM do MediaPipe servido pelo site", async ({ page, request }) => {
+    await page.goto("/provador?peca=sarmanho-colar-coracao");
+    await expect(page.getByText("Provador virtual")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Colar Coração Cravejado" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Abrir câmera" })).toBeVisible();
+    const wasm = await request.head("/mediapipe/wasm/vision_wasm_internal.wasm");
+    expect(wasm.ok()).toBe(true);
+    const recorte = await request.head("/provador/sarmanho-colar-coracao.webp");
+    expect(recorte.ok()).toBe(true);
+  });
 });

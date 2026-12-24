@@ -50,6 +50,9 @@ export function Header({ onCategory }: Props) {
           <a className="nav__link hide-sm" href="#sarmanho">
             Sarmanho
           </a>
+          <a className="nav__link nav__link--accent" href="/provador">
+            Provador
+          </a>
           <a className="nav__link hide-sm" href="#como-comprar">
             Como comprar
           </a>
