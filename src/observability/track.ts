@@ -8,7 +8,8 @@ export type BusinessEvent =
   | { name: "tryon_open"; productId: string }
   | { name: "tryon_start"; productId: string }
   | { name: "tryon_photo"; productId: string }
-  | { name: "tryon_capture"; productId: string };
+  | { name: "tryon_capture"; productId: string }
+  | { name: "brand_video_play"; brand: string };
 
 type Sink = (event: BusinessEvent) => void;
 const sinks: Sink[] = [];

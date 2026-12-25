@@ -110,9 +110,9 @@ describe("catálogo", () => {
     expect(filterProducts(comMarca, "todos", "sarmanho").map((p) => p.id)).toEqual(["4"]);
   });
 
-  it("a coleção Sarmanho real tem 7 peças com fotos válidas", () => {
+  it("a coleção Sarmanho real tem 31 peças com fotos válidas", () => {
     const sarmanho = brandProducts("Sarmanho");
-    expect(sarmanho).toHaveLength(7);
+    expect(sarmanho).toHaveLength(31);
     for (const p of sarmanho) {
       for (const ph of productPhotos(p)) {
         expect(ph.image).toMatch(/^\/produtos\/sarmanho-.+-800\.webp$/);
