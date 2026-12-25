@@ -127,6 +127,15 @@ describe("provador com câmera e foto (simulado)", () => {
 
     fireEvent.click(screen.getByRole("tab", { name: "Brincos" }));
     await waitFor(() => expect(engine.detect.mock.calls.length).toBeGreaterThan(2));
+
+    expect(screen.getByRole("button", { name: "Usar câmera" })).toBeInTheDocument();
+    const trocar = screen.getByTestId("tryon-trocar-foto");
+    expect(screen.getByText("Trocar foto")).toBeInTheDocument();
+    const antes = engine.ensureDetector.mock.calls.length;
+    await act(async () => {
+      fireEvent.change(trocar, { target: { files: [new File(["y"], "outra.jpg", { type: "image/jpeg" })] } });
+    });
+    await waitFor(() => expect(engine.ensureDetector.mock.calls.length).toBeGreaterThan(antes));
   });
 
   it("fecha com Esc", () => {

@@ -408,6 +408,17 @@ export default function TryOn({ initialItemId, onClose, page = false }: Props) {
         </div>
 
         <div className="tryon__actions">
+          {status === "photo" && (
+            <button type="button" className="btn btn--ghost btn--sm hover-feedback" onClick={() => void startCamera(preferredFacing(kind))}>
+              Usar câmera
+            </button>
+          )}
+          {active && (
+            <label className="btn btn--ghost btn--sm hover-feedback tryon__upload">
+              {status === "photo" ? "Trocar foto" : "Enviar foto"}
+              <input type="file" accept="image/*" onChange={(e) => void onPhoto(e)} className="sr-only" data-testid="tryon-trocar-foto" />
+            </label>
+          )}
           {status === "live" && (
             <button
               type="button"

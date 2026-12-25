@@ -240,19 +240,19 @@ export function earringPlacements(f: FaceFrame, item: TryOnItem, scale = 1): Pla
 
 /** Pontos do fio do colar: as laterais do pescoço e onde o pingente pendura. */
 export function necklacePath(f: FaceFrame, scale = 1): { start: Point; end: Point; bottom: Point } {
-  const neckTop = add(f.chin, mul(f.down, 0.28 * f.height));
-  const half = 0.3 * f.width;
+  const neckTop = add(f.chin, mul(f.down, 0.16 * f.height));
+  const half = 0.36 * f.width;
   return {
     start: add(neckTop, mul(f.right, -half)),
     end: add(neckTop, mul(f.right, half)),
-    bottom: add(f.chin, mul(f.down, (0.62 + 0.18 * (scale - 1)) * f.height)),
+    bottom: add(f.chin, mul(f.down, (0.46 + 0.18 * (scale - 1)) * f.height)),
   };
 }
 
 export function necklacePlacement(f: FaceFrame, item: TryOnItem, scale = 1): Placement {
   const width = f.width * item.size * scale;
   if (item.style === "colar") {
-    const top = add(f.chin, mul(f.down, 0.3 * f.height));
+    const top = add(f.chin, mul(f.down, 0.18 * f.height));
     return { x: top.x, y: top.y, width, angle: f.roll };
   }
   const { bottom } = necklacePath(f, scale);
