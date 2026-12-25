@@ -82,7 +82,7 @@ export function BrandFilm({ target }: Props) {
           <div className="film__copy">
             <span className="film__badge">Peças originais da marca</span>
             <h2 id="film-title" className="film__title">
-              <span className="film__wordmark">Sarmanho</span> <span className="film__sub">Joias</span>
+              <img src="/marcas/sarmanho-claro.svg" alt="Sarmanho Joias" width={382} height={133} loading="lazy" />
             </h2>
             <p className="film__text">
               A coleção Sarmanho chegou à Avlys Gold. Brincos, conjuntos, anéis e pulseiras da marca, com o selo original.

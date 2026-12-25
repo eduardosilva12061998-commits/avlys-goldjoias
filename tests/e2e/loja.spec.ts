@@ -6,7 +6,8 @@ test.describe("Loja Avlys Gold Jóias", () => {
     await expect(page).toHaveTitle(/Avlys Gold Jóias/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("chave de ouro");
     await expect(page.getByTestId("hero-marcas")).toContainText("Trabalhamos com");
-    await expect(page.getByTestId("hero-marcas").getByRole("link")).toHaveText(["Magold", "Sarmanho"]);
+    await expect(page.getByTestId("hero-marcas").getByRole("img")).toHaveCount(2);
+    await expect(page.getByRole("link", { name: "Magold Semijoias" })).toBeVisible();
     await expect(
       page
         .getByTestId("product-grid")

@@ -31,9 +31,14 @@ export function Hero() {
             data-testid="hero-marcas"
           >
             <span className="eyebrow eyebrow--gold">Trabalhamos com</span>
-            <p className="hero__brand-names">
-              <a href="#catalogo">Magold</a> <span>e</span> <a href="#sarmanho">Sarmanho</a>
-            </p>
+            <div className="hero__brand-logos">
+              <a href="#catalogo" className="hover-feedback">
+                <img src="/marcas/magold.webp" alt="Magold Semijoias" width={472} height={184} />
+              </a>
+              <a href="#sarmanho" className="hover-feedback">
+                <img src="/marcas/sarmanho.svg" alt="Sarmanho Joias" width={382} height={133} />
+              </a>
+            </div>
           </motion.div>
           <motion.h1 variants={item} transition={{ type: "spring", duration: 0.6, bounce: 0 }} id="hero-title" className="hero__title">
             O brilho que faltava para fechar o ano <em>com chave de ouro</em>.
