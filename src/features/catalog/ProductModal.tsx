@@ -1,12 +1,13 @@
 import { AnimatePresence, motion } from "motion/react";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { categoryLabel, productPhotos } from "../../domain/catalog";
+import { features } from "../../domain/features";
 import { store } from "../../domain/store";
 import { tryOnFor } from "../../domain/tryon";
 import type { Product } from "../../domain/types";
 import { productInquiryMessage, whatsappLink } from "../../domain/whatsapp";
 import { track } from "../../observability/track";
-import { CloseIcon, InstaIcon, ShieldIcon, SparkIcon, WhatsIcon } from "../../ui/Icons";
+import { CloseIcon, InstaIcon, LockIcon, ShieldIcon, SparkIcon, WhatsIcon } from "../../ui/Icons";
 import { LazyImage } from "../../ui/LazyImage";
 import { MagneticButton } from "../../ui/MagneticButton";
 import { spring, useMotionSafe } from "../../ui/motion";
@@ -149,14 +150,23 @@ export default function ProductModal({ product, onClose }: Props) {
                 {tryOn[0] && (
                   <button
                     type="button"
-                    className="btn btn--outline-gold hover-feedback tryon-cta"
+                    className={`btn btn--outline-gold tryon-cta ${features.tryOn ? "hover-feedback" : "tryon-cta--locked"}`}
+                    disabled={!features.tryOn}
                     onClick={() => {
                       setTryOnId(tryOn[0]?.id ?? null);
                       track({ name: "tryon_open", productId: product.id });
                     }}
                     data-testid="experimentar"
                   >
-                    <SparkIcon size={18} /> Experimentar no provador
+                    {features.tryOn ? (
+                      <>
+                        <SparkIcon size={18} /> Experimentar no provador
+                      </>
+                    ) : (
+                      <>
+                        <LockIcon size={18} /> Provador indisponível
+                      </>
+                    )}
                   </button>
                 )}
                 <div className="modal__actions">

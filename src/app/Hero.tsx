@@ -24,9 +24,17 @@ export function Hero() {
           animate="show"
           transition={{ staggerChildren: 0.08, delayChildren: 0.1 }}
         >
-          <motion.span variants={item} transition={{ type: "spring", duration: 0.6, bounce: 0 }} className="eyebrow eyebrow--gold">
-            Semijoias Magold · Garantia de 2 anos
-          </motion.span>
+          <motion.div
+            variants={item}
+            transition={{ type: "spring", duration: 0.6, bounce: 0 }}
+            className="hero__brands"
+            data-testid="hero-marcas"
+          >
+            <span className="eyebrow eyebrow--gold">Trabalhamos com</span>
+            <p className="hero__brand-names">
+              <a href="#catalogo">Magold</a> <span>e</span> <a href="#sarmanho">Sarmanho</a>
+            </p>
+          </motion.div>
           <motion.h1 variants={item} transition={{ type: "spring", duration: 0.6, bounce: 0 }} id="hero-title" className="hero__title">
             O brilho que faltava para fechar o ano <em>com chave de ouro</em>.
           </motion.h1>
@@ -47,7 +55,7 @@ export function Hero() {
           </motion.div>
           <motion.ul variants={item} transition={{ type: "spring", duration: 0.6, bounce: 0 }} className="hero__trust">
             <li>
-              <strong>2 anos</strong> de garantia
+              <strong>2 anos</strong> de garantia na linha Magold
             </li>
             <li>
               <strong>Pix, cartão</strong> ou dinheiro

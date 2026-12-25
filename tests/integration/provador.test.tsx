@@ -1,12 +1,18 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { App, isTryOnRoute } from "../../src/app/App";
 import { findProduct } from "../../src/domain/catalog";
+import { features } from "../../src/domain/features";
 import { itemsOfKind } from "../../src/domain/tryon";
 
 describe("provador virtual (integração)", () => {
+  beforeEach(() => {
+    features.tryOn = true;
+  });
+
   afterEach(() => {
+    features.tryOn = false;
     window.history.replaceState(null, "", "/");
   });
 
@@ -64,5 +70,37 @@ describe("provador virtual (integração)", () => {
     expect(screen.getByRole("tab", { name: "Colares" })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("button", { name: "Voltar para a loja" })).toBeInTheDocument();
     expect(screen.queryByRole("region", { name: "Coleção Sarmanho" })).not.toBeInTheDocument();
+  });
+});
+
+describe("provador bloqueado (integração)", () => {
+  afterEach(() => {
+    features.tryOn = false;
+    window.history.replaceState(null, "", "/");
+  });
+
+  it("trava o menu e o botão da peça, sem abrir o provador", async () => {
+    features.tryOn = false;
+    const user = userEvent.setup();
+    render(<App />);
+    expect(screen.queryByRole("link", { name: "Provador" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Provador" })).toBeDisabled();
+
+    const grid = screen.getByTestId("brand-sarmanho");
+    await user.click(within(grid).getByRole("button", { name: "Ver detalhes de Anel Infantil Cupcake" }));
+    const modal = await screen.findByRole("dialog", { name: "Anel Infantil Cupcake" });
+    const botao = within(modal).getByTestId("experimentar");
+    expect(botao).toBeDisabled();
+    expect(botao).toHaveTextContent("Provador indisponível");
+    await user.click(botao);
+    expect(screen.queryByText("Provador virtual")).not.toBeInTheDocument();
+  });
+
+  it("o endereço /provador mostra a loja normal", () => {
+    features.tryOn = false;
+    window.history.replaceState(null, "", "/provador");
+    render(<App />);
+    expect(screen.getByRole("region", { name: "Coleção Sarmanho" })).toBeInTheDocument();
+    expect(screen.queryByText("Provador virtual")).not.toBeInTheDocument();
   });
 });

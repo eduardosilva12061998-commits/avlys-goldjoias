@@ -1,11 +1,12 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useState } from "react";
 import { type CategoryFilter, categories } from "../domain/catalog";
+import { features } from "../domain/features";
 import { store } from "../domain/store";
 import { useCart } from "../features/cart/CartContext";
 import { BrandLogo } from "../ui/BrandLogo";
 import { Dropdown } from "../ui/Dropdown";
-import { BagIcon, InstaIcon } from "../ui/Icons";
+import { BagIcon, InstaIcon, LockIcon } from "../ui/Icons";
 
 interface Props {
   onCategory: (c: CategoryFilter) => void;
@@ -50,9 +51,15 @@ export function Header({ onCategory }: Props) {
           <a className="nav__link hide-sm" href="#sarmanho">
             Sarmanho
           </a>
-          <a className="nav__link nav__link--accent" href="/provador">
-            Provador
-          </a>
+          {features.tryOn ? (
+            <a className="nav__link nav__link--accent" href="/provador">
+              Provador
+            </a>
+          ) : (
+            <button type="button" className="nav__link nav__link--locked" disabled title="Provador indisponível no momento">
+              <LockIcon size={14} /> Provador
+            </button>
+          )}
           <a className="nav__link hide-sm" href="#como-comprar">
             Como comprar
           </a>

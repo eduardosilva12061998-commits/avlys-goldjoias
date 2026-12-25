@@ -136,6 +136,9 @@ são separadas em painéis: a capa da peça fica em 4:5 e as outras vistas vão 
 
 ## 7. Provador virtual
 
+> Liga e desliga em `src/domain/features.ts` (`tryOn`). Com `false`, o botão das peças e o link do menu
+> ficam travados e `/provador` mostra a loja. Bloqueado a pedido da loja em 25/12/2026.
+
 - Código: `src/domain/tryon.ts` (lista de recortes + geometria pura, com testes), `src/features/tryon/`
   (`TryOn.tsx` interface, `draw.ts` desenho no canvas, `engine.ts` MediaPipe).
 - O MediaPipe (`@mediapipe/tasks-vision`) só carrega quando a cliente abre o provador. O WASM é copiado

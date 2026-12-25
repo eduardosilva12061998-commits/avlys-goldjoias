@@ -607,6 +607,31 @@ button {
   min-height: min(760px, 92vh);
   padding-block: 56px 88px;
 }
+.hero__brand-names {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+  margin: 8px 0 0;
+  font: 600 clamp(24px, 3vw, 36px) / 1.25 var(--font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.hero__brand-names a {
+  padding-block: 4px;
+  color: var(--gold-2);
+  text-decoration: none;
+}
+.hero__brand-names a:focus-visible {
+  outline: 2px solid var(--gold-2);
+  outline-offset: 4px;
+}
+.hero__brand-names span {
+  font: italic 500 0.8em / 1 var(--font-serif);
+  letter-spacing: 0;
+  text-transform: none;
+  color: rgb(247 241 227 / 0.8);
+}
 .hero__title {
   margin-top: 18px;
   font-family: var(--font-serif);
@@ -1373,6 +1398,21 @@ button {
   background: var(--foil);
   font-weight: 600;
 }
+.nav__link--locked {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 14px;
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.tryon-cta--locked:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
 .tryon-cta {
   justify-self: start;
   gap: 8px;
@@ -1782,4 +1822,13 @@ button {
   .film__text {
     font-size: 0.95rem;
   }
+}
+
+/* galeria com muitas fotos: as miniaturas encolhem em vez de sair da tela */
+.modal__thumbs {
+  max-width: calc(100% - 36px);
+}
+.modal__thumb {
+  flex: 0 1 52px;
+  min-width: 0;
 }

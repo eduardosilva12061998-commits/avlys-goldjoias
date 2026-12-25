@@ -1,6 +1,7 @@
 import { MotionConfig } from "motion/react";
 import { lazy, Suspense, useCallback, useState } from "react";
 import type { CategoryFilter } from "../domain/catalog";
+import { features } from "../domain/features";
 import { CartProvider, useCart } from "../features/cart/CartContext";
 import { BrandFilm } from "../features/catalog/BrandFilm";
 import { BrandShowcase } from "../features/catalog/BrandShowcase";
@@ -46,7 +47,7 @@ function LazyCart() {
 
 export function App() {
   const [category, setCategory] = useState<CategoryFilter>("todos");
-  const [tryOnRoute] = useState(() => isTryOnRoute(window.location.pathname, window.location.hash));
+  const [tryOnRoute] = useState(() => features.tryOn && isTryOnRoute(window.location.pathname, window.location.hash));
 
   const goToCatalog = useCallback((c: CategoryFilter) => {
     setCategory(c);
