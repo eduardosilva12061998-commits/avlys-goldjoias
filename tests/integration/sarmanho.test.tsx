@@ -9,7 +9,10 @@ describe("seção Sarmanho (integração)", () => {
     const user = userEvent.setup();
     render(<App />);
 
-    expect(screen.getByRole("link", { name: "Sarmanho" })).toHaveAttribute("href", "#sarmanho");
+    expect(within(screen.getByRole("navigation", { name: "Principal" })).getByRole("link", { name: "Sarmanho" })).toHaveAttribute(
+      "href",
+      "#sarmanho",
+    );
     const section = screen.getByRole("region", { name: "Coleção Sarmanho" });
     const grid = within(section).getByTestId("brand-sarmanho");
     const pecas = brandProducts("Sarmanho");

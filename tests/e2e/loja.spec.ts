@@ -5,6 +5,9 @@ test.describe("Loja Avlys Gold Jóias", () => {
     await page.goto("/");
     await expect(page).toHaveTitle(/Avlys Gold Jóias/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("chave de ouro");
+    await expect(page.getByTestId("hero-marcas")).toContainText("Trabalhamos com");
+    await expect(page.getByTestId("hero-marcas").getByRole("img")).toHaveCount(2);
+    await expect(page.getByRole("link", { name: "Magold Semijoias" })).toBeVisible();
     await expect(
       page
         .getByTestId("product-grid")
@@ -74,15 +77,11 @@ test.describe("Loja Avlys Gold Jóias", () => {
     expect(overlaps(img, cta)).toBe(false);
   });
 
-  test("provador: página própria e WASM do MediaPipe servido pelo site", async ({ page, request }) => {
+  test("provador bloqueado: menu travado e /provador mostra a loja", async ({ page }) => {
     await page.goto("/provador?peca=sarmanho-colar-coracao");
-    await expect(page.getByText("Provador virtual")).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Colar Coração Cravejado" })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Abrir câmera" })).toBeVisible();
-    const wasm = await request.head("/mediapipe/wasm/vision_wasm_internal.wasm");
-    expect(wasm.ok()).toBe(true);
-    const recorte = await request.head("/provador/sarmanho-colar-coracao.webp");
-    expect(recorte.ok()).toBe(true);
+    await expect(page.getByRole("button", { name: "Provador", exact: true })).toBeDisabled();
+    await expect(page.getByTestId("sarmanho-film")).toBeAttached();
+    await expect(page.getByText("Provador virtual")).toHaveCount(0);
   });
 
   test("vídeo da Coleção Sarmanho em destaque logo após a abertura", async ({ page, request }) => {
