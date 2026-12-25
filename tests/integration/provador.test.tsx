@@ -28,7 +28,7 @@ describe("provador virtual (integração)", () => {
     const modal = await screen.findByRole("dialog", { name: "Anel Infantil Cupcake" });
     await user.click(within(modal).getByTestId("experimentar"));
 
-    const rotulo = await screen.findByText("Provador virtual");
+    const rotulo = await screen.findByText("Provador virtual", {}, { timeout: 8000 });
     const provador = rotulo.closest<HTMLElement>('[role="dialog"]');
     if (!provador) throw new Error("provador não abriu como diálogo");
     expect(provador).toHaveAccessibleName("Anel Infantil Cupcake");

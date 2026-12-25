@@ -129,6 +129,11 @@ sem `instagram` quando não há post, e com `gallery` para fotos extras. Elas ap
 O detalhe dessas peças mostra "Peça original da marca X" e não promete garantia nem banho Magold.
 Para outra marca, crie o arquivo dela e mais um `<BrandShowcase>` em `src/app/App.tsx`.
 
+O vídeo da marca (`<BrandFilm>`, logo após a abertura) usa `public/video/` em duas larguras (1024 e 640),
+sem áudio, com capa em webp. Ele toca sem som só quando aparece na tela, pausa ao sair dela,
+e quem prefere menos movimento vê a capa e dá play pelo botão. Fotos em montagem de 4 vistas
+são separadas em painéis: a capa da peça fica em 4:5 e as outras vistas vão para `gallery`.
+
 ## 7. Provador virtual
 
 - Código: `src/domain/tryon.ts` (lista de recortes + geometria pura, com testes), `src/features/tryon/`

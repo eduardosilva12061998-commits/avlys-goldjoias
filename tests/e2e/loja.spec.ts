@@ -84,4 +84,17 @@ test.describe("Loja Avlys Gold Jóias", () => {
     const recorte = await request.head("/provador/sarmanho-colar-coracao.webp");
     expect(recorte.ok()).toBe(true);
   });
+
+  test("vídeo da Coleção Sarmanho em destaque logo após a abertura", async ({ page, request }) => {
+    await page.goto("/");
+    const film = page.getByTestId("sarmanho-film");
+    await expect(film.getByRole("heading", { name: "Sarmanho Joias" })).toBeVisible();
+    await expect(film.getByText("Peças originais da marca")).toBeVisible();
+    await film.getByRole("link", { name: "Ver Coleção Sarmanho" }).click();
+    await expect(page).toHaveURL(/#sarmanho$/);
+    for (const f of ["/video/sarmanho-vitrine.mp4", "/video/sarmanho-vitrine-640.mp4", "/video/sarmanho-vitrine-poster.webp"]) {
+      const r = await request.head(f);
+      expect(r.ok()).toBe(true);
+    }
+  });
 });
