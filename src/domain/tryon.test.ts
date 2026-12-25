@@ -151,16 +151,16 @@ describe("provador: geometria", () => {
     const f = faceFrame(face());
     if (!f) throw new Error("sem rosto");
     const path = necklacePath(f);
-    expect(path.start.y).toBeCloseTo(400 + 0.28 * 300);
-    expect(path.start.x).toBeCloseTo(200 - 60);
-    expect(path.end.x).toBeCloseTo(200 + 60);
-    expect(path.bottom.y).toBeCloseTo(400 + 0.62 * 300);
+    expect(path.start.y).toBeCloseTo(400 + 0.16 * 300);
+    expect(path.start.x).toBeCloseTo(200 - 72);
+    expect(path.end.x).toBeCloseTo(200 + 72);
+    expect(path.bottom.y).toBeCloseTo(400 + 0.46 * 300);
     expect(necklacePath(f, 1.5).bottom.y).toBeGreaterThan(path.bottom.y);
     const p = necklacePlacement(f, pendant);
     expect(p.y).toBeCloseTo(path.bottom.y);
     expect(p.width).toBeCloseTo(40);
     const c = necklacePlacement(f, full);
-    expect(c.y).toBeCloseTo(400 + 0.3 * 300);
+    expect(c.y).toBeCloseTo(400 + 0.18 * 300);
     expect(c.width).toBeCloseTo(200);
   });
 
